@@ -1,0 +1,68 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Caches & test coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+
+# Virtual environments & package managers
+.venv/
+venv/
+env/
+ENV/
+node_modules/
+
+# Raw image datasets & downloads (re-downloadable via data/prepare.py)
+DATASETS/
+data/mendeley7/
+data/unified12/
+data/uploads/
+image_test/
+*.zip
+*.tar.gz
+*.tgz
+*.rar
+*.7z
+
+# Databases and runtime data
+*.db
+*.sqlite
+*.sqlite3
+data/*.db
+cases.db
+
+# Heavy PyTorch training checkpoints (inference ONNX models are tracked in results/)
+*.pt
+*.pth
+*.ckpt
+
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Operating System & IDE artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+*.code-workspace
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
+.eggs/

@@ -1,0 +1,5 @@
+timestamp,model,n_runs,mean_ms,median_ms,p95_ms,min_ms,max_ms
+2026-11-17T14:40:14.310473,C:\Users\Atharva\Documents\BHOOYAM\ml\hydro-ml\results\vision\vision.onnx,100,2.31,2.14,3.68,1.48,5.45
+2026-11-17T14:40:36.094868,C:\Users\Atharva\Documents\BHOOYAM\ml\hydro-ml\results\vision\vision_int8.onnx,100,19.57,19.58,23.09,14.95,26.07
+2026-11-21T19:55:28.875063,C:\Users\Atharva\OneDrive\Documents\BHOOYAM\ml\hydro-ml\results\vision\vision.onnx,100,2.6,2.5,3.25,2.11,3.82
+2026-11-21T19:55:36.139696,C:\Users\Atharva\OneDrive\Documents\BHOOYAM\ml\hydro-ml\results\vision\vision_int8.onnx,100,19.86,20.22,23.89,16.15,27.45

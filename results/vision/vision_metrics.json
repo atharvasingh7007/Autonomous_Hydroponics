@@ -1,0 +1,90 @@
+{
+  "classes": [
+    "Tomato___Bacterial_spot",
+    "Tomato___Early_blight",
+    "Tomato___Late_blight",
+    "Tomato___Leaf_Mold",
+    "Tomato___Septoria_leaf_spot",
+    "Tomato___Spider_mites Two-spotted_spider_mite",
+    "Tomato___Target_Spot",
+    "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+    "Tomato___Tomato_mosaic_virus",
+    "Tomato___healthy"
+  ],
+  "val_accuracy": 0.974090407938258,
+  "val_report": {
+    "Tomato___Bacterial_spot": {
+      "precision": 0.9882903981264637,
+      "recall": 0.9929411764705882,
+      "f1-score": 0.9906103286384976,
+      "support": 425.0
+    },
+    "Tomato___Early_blight": {
+      "precision": 0.9834254143646409,
+      "recall": 0.89,
+      "f1-score": 0.9343832020997376,
+      "support": 200.0
+    },
+    "Tomato___Late_blight": {
+      "precision": 0.9620253164556962,
+      "recall": 0.9973753280839895,
+      "f1-score": 0.979381443298969,
+      "support": 381.0
+    },
+    "Tomato___Leaf_Mold": {
+      "precision": 1.0,
+      "recall": 0.9473684210526315,
+      "f1-score": 0.972972972972973,
+      "support": 190.0
+    },
+    "Tomato___Septoria_leaf_spot": {
+      "precision": 0.9745042492917847,
+      "recall": 0.9717514124293786,
+      "f1-score": 0.9731258840169731,
+      "support": 354.0
+    },
+    "Tomato___Spider_mites Two-spotted_spider_mite": {
+      "precision": 0.9714285714285714,
+      "recall": 0.9134328358208955,
+      "f1-score": 0.9415384615384615,
+      "support": 335.0
+    },
+    "Tomato___Target_Spot": {
+      "precision": 0.875,
+      "recall": 0.95,
+      "f1-score": 0.910958904109589,
+      "support": 280.0
+    },
+    "Tomato___Tomato_Yellow_Leaf_Curl_Virus": {
+      "precision": 0.9990645463049579,
+      "recall": 0.9971988795518207,
+      "f1-score": 0.9981308411214953,
+      "support": 1071.0
+    },
+    "Tomato___Tomato_mosaic_virus": {
+      "precision": 1.0,
+      "recall": 0.972972972972973,
+      "f1-score": 0.9863013698630136,
+      "support": 74.0
+    },
+    "Tomato___healthy": {
+      "precision": 0.9578313253012049,
+      "recall": 1.0,
+      "f1-score": 0.9784615384615385,
+      "support": 318.0
+    },
+    "accuracy": 0.974090407938258,
+    "macro avg": {
+      "precision": 0.971156982127332,
+      "recall": 0.9633041026382279,
+      "f1-score": 0.9665864946121248,
+      "support": 3628.0
+    },
+    "weighted avg": {
+      "precision": 0.9749811780216514,
+      "recall": 0.974090407938258,
+      "f1-score": 0.9740906469137024,
+      "support": 3628.0
+    }
+  }
+}

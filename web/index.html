@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hydroponics AI — Perception & Nutrient Intelligence</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Top Navigation Bar -->
+    <header class="navbar">
+      <div class="nav-brand">
+        <span class="brand-icon">🌱</span>
+        <div class="brand-titles">
+          <h1>Hydroponics AI</h1>
+          <span class="brand-sub">Perception, Bayesian Nutrient Intelligence & L1 IoT Control</span>
+        </div>
+      </div>
+      <nav class="nav-tabs" id="navTabs">
+        <button class="nav-tab active" data-tab="tab-analyze">Analyze Plant</button>
+        <button class="nav-tab" data-tab="tab-results">Diagnosis & Plan</button>
+        <button class="nav-tab" data-tab="tab-cases">Cases & Follow-up</button>
+        <button class="nav-tab" data-tab="tab-report">Model Report</button>
+        <button class="nav-tab" data-tab="tab-about">About & Limits</button>
+      </nav>
+      <div class="nav-status">
+        <div class="status-indicator" id="systemStatusPill" title="Connecting to API...">
+          <span class="status-dot online"></span>
+          <span class="status-label" id="systemStatusLabel">Active: Unified-12 ONNX (97.6%)</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- ======================================================= -->
+      <!-- TAB 1: ANALYZE PLANT                                    -->
+      <!-- ======================================================= -->
+      <section id="tab-analyze" class="tab-pane active">
+        <div class="analyze-grid">
+          <!-- Left Column: Input selection -->
+          <div class="card input-card">
+            <div class="card-header">
+              <h2>1. Select Plant Leaf Image</h2>
+              <span class="badge badge-accent">Test Split Datasets Only</span>
+            </div>
+
+            <!-- 1-Click Sample Image Picker -->
+            <div class="section-block">
+              <label class="form-label">
+                <strong>1-Click Verified Evaluation Samples</strong>
+                <span class="hint-text">Select from test-split ground truth images (Exp 3 Unified-12)</span>
+              </label>
+              <div class="sample-carousel" id="samplesCarousel">
+                <div class="loading-spinner">Loading sample manifest...</div>
+              </div>
+            </div>
+
+            <!-- Custom Upload or Camera Dropzone -->
+            <div class="section-block">
+              <label class="form-label">
+                <strong>Or Upload Leaf Photo / Camera Capture</strong>
+              </label>
+              <div class="dropzone" id="dropZone">
+                <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp" style="display: none;">
+                <div class="dropzone-content" id="dropZonePrompt">
+                  <span class="drop-icon">📷</span>
+                  <p><strong>Click to browse</strong> or drag & drop a leaf image</p>
+                  <span class="file-hint">JPG, PNG, WebP up to 15MB</span>
+                </div>
+                <div class="preview-container" id="previewContainer" style="display: none;">
+                  <img id="previewImage" alt="Leaf Preview">
+                  <button type="button" class="btn btn-sm btn-danger preview-remove" id="btnRemoveImage">Remove</button>
+                </div>
+              </div>
+              <div class="camera-actions">
+                <button type="button" class="btn btn-secondary btn-sm" id="btnStartCamera">Use Live Webcam</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="btnCaptureCamera" style="display: none;">Capture Photo</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="btnFetchStream">Pull Device Frame</button>
+              </div>
+              <video id="cameraVideo" autoplay playsinline style="display: none; width: 100%; border-radius: 8px; margin-top: 8px;"></video>
+            </div>
+
+            <!-- Plant & Hardware Context Controls -->
+            <div class="section-block">
+              <h3>Plant & System Parameters</h3>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="selectPosition">Leaf Position</label>
+                  <select id="selectPosition" class="form-control">
+                    <option value="all">All / Whole Canopy</option>
+                    <option value="old">Lower / Older Leaves (Mg, N, K, P)</option>
+                    <option value="new">Upper / New Leaves (Ca, Fe, S)</option>
+                    <option value="unknown">Unknown</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="selectStage">Crop Stage</label>
+                  <select id="selectStage" class="form-control">
+                    <option value="vegetative">Vegetative (Target TDS: 750 ppm)</option>
+                    <option value="flowering_fruiting">Flowering / Fruiting (Target TDS: 1000 ppm)</option>
+                    <option value="seedling">Seedling (Target TDS: 500 ppm)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="inputLitres">Reservoir Volume</label>
+                  <div class="input-with-unit">
+                    <input type="number" id="inputLitres" class="form-control" value="100" min="5" max="5000">
+                    <span class="unit-tag">Litres</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Action Button -->
+            <div class="analyze-cta-box">
+              <button type="button" class="btn btn-primary btn-lg w-100" id="btnRunAnalyze">
+                <span id="btnAnalyzeText">Run Multi-Modal Diagnosis</span>
+                <span class="spinner" id="analyzeSpinner" style="display: none;"></span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Column: Live Environment & Scenario Controller -->
+          <div class="card telemetry-card">
+            <div class="card-header">
+              <h2>2. Live Environment & IoT Telemetry</h2>
+              <span class="badge badge-success" id="deviceStatusBadge">ESP32 Online</span>
+            </div>
+
+            <p class="section-desc">
+              Real-time sensor feed from IoT hardware controller. Used by the Bayesian engine to contextualize visual symptoms.
+            </p>
+
+            <!-- Live Sensor Metrics Grid -->
+            <div class="sensor-grid">
+              <div class="sensor-tile" id="tileTds">
+                <span class="sensor-label">Solution TDS</span>
+                <span class="sensor-value" id="valTds">750 <small>ppm</small></span>
+                <span class="sensor-status badge" id="statusTds">Target OK</span>
+              </div>
+              <div class="sensor-tile" id="tilePh">
+                <span class="sensor-label">Solution pH</span>
+                <span class="sensor-value" id="valPh">6.02</span>
+                <span class="sensor-status badge" id="statusPh">Target OK</span>
+              </div>
+              <div class="sensor-tile" id="tileWaterTemp">
+                <span class="sensor-label">Water Temp</span>
+                <span class="sensor-value" id="valWaterTemp">21.4 <small>°C</small></span>
+                <span class="sensor-status badge" id="statusWaterTemp">Target OK</span>
+              </div>
+              <div class="sensor-tile" id="tileAirTemp">
+                <span class="sensor-label">Air Temp</span>
+                <span class="sensor-value" id="valAirTemp">23.5 <small>°C</small></span>
+                <span class="sensor-status badge" id="statusAirTemp">Target OK</span>
+              </div>
+              <div class="sensor-tile" id="tileRh">
+                <span class="sensor-label">Canopy RH</span>
+                <span class="sensor-value" id="valRh">61.0 <small>%</small></span>
+                <span class="sensor-status badge" id="statusRh">Target OK</span>
+              </div>
+              <div class="sensor-tile" id="tileLight">
+                <span class="sensor-label">Light & DLI</span>
+                <span class="sensor-value" id="valDli">29.1 <small>mol/m²/d</small></span>
+                <span class="sensor-sub" id="valPpfd">505 µmol/m²/s</span>
+              </div>
+            </div>
+
+            <!-- Quick Hardware Scenario Switches -->
+            <div class="scenario-panel">
+              <div class="scenario-header">
+                <strong>Simulate IoT Hardware Scenarios:</strong>
+                <span class="hint-text">Switch simulated tower conditions to test multi-modal diagnosis rules</span>
+              </div>
+              <div class="scenario-buttons">
+                <button type="button" class="btn btn-outline btn-sm active" data-scenario="normal">Normal (Target)</button>
+                <button type="button" class="btn btn-outline btn-sm" data-scenario="low_tds">Low TDS (Depleted)</button>
+                <button type="button" class="btn btn-outline btn-sm" data-scenario="high_ph">High pH (Lockout)</button>
+                <button type="button" class="btn btn-outline btn-sm" data-scenario="hot_water">Hot Water (Low O2)</button>
+                <button type="button" class="btn btn-outline btn-sm" data-scenario="high_humidity">High RH (Spore Risk)</button>
+              </div>
+            </div>
+
+            <!-- Manual Override Toggle -->
+            <details class="override-details">
+              <summary>Manual Sensor Overrides (Advanced Evaluator)</summary>
+              <div class="form-row mt-2">
+                <div class="form-group">
+                  <label for="overridePh">Override pH</label>
+                  <input type="number" id="overridePh" class="form-control" placeholder="e.g. 7.4" step="0.1">
+                </div>
+                <div class="form-group">
+                  <label for="overrideTds">Override TDS (ppm)</label>
+                  <input type="number" id="overrideTds" class="form-control" placeholder="e.g. 480" step="10">
+                </div>
+                <div class="form-group">
+                  <label for="overrideWaterTemp">Water Temp (°C)</label>
+                  <input type="number" id="overrideWaterTemp" class="form-control" placeholder="e.g. 28.0" step="0.5">
+                </div>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================= -->
+      <!-- TAB 2: DIAGNOSIS RESULTS & TREATMENT PLAN               -->
+      <!-- ======================================================= -->
+      <section id="tab-results" class="tab-pane">
+        <div id="noResultsNotice" class="empty-state">
+          <span class="empty-icon">🔍</span>
+          <h2>No Diagnosis Generated Yet</h2>
+          <p>Go to the <strong>Analyze Plant</strong> tab, choose an evaluation sample, and click "Run Multi-Modal Diagnosis".</p>
+          <button class="btn btn-primary" onclick="switchTab('tab-analyze')">Go to Analyze Tab</button>
+        </div>
+
+        <div id="resultsContent" style="display: none;">
+          <!-- Top Quality Gate Banner -->
+          <div class="alert" id="qualityAlert">
+            <div class="alert-content">
+              <strong id="qualityAlertTitle">Image Quality Passed</strong>
+              <span id="qualityAlertDetail">Sharpness: 245.5, Leaf Coverage: 53.1%.</span>
+            </div>
+            <div class="alert-badges" id="qualityBadges"></div>
+          </div>
+
+          <!-- Main Diagnosis Grid -->
+          <div class="results-grid">
+            <!-- Left Card: Primary Disease Detection -->
+            <div class="card result-card">
+              <div class="card-header">
+                <h3>Pathology & Vision Perception</h3>
+                <span class="badge" id="diseaseBadge">Vision Evaluated</span>
+              </div>
+              <div class="disease-hero" id="diseaseHero">
+                <div class="disease-primary-title" id="diseasePrimaryTitle">No Disease Detected</div>
+                <div class="disease-confidence-pill" id="diseaseConfPill">Confidence: 98.4%</div>
+              </div>
+
+              <!-- Top-3 Candidates Chart -->
+              <div class="chart-block">
+                <label class="form-label"><strong>Top-3 Vision Class Candidates (Calibrated):</strong></label>
+                <div class="candidate-bars" id="candidateBars"></div>
+              </div>
+
+              <!-- Disease Care Steps (if disease detected) -->
+              <div class="care-protocol-box" id="careProtocolBox" style="display: none;">
+                <div class="care-header">
+                  <strong>Hydroponic Cultural Care Protocol</strong>
+                  <span class="badge badge-warning">DRAFT — Needs Human Review</span>
+                </div>
+                <p class="care-summary" id="careSummary"></p>
+                <ul class="care-steps-list" id="careStepsList"></ul>
+                <div class="care-footer">
+                  <a href="#" target="_blank" id="careSourceLink" class="link-external">University Extension Citation ↗</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Card: Nutrient Bayesian Diagnosis -->
+            <div class="card result-card">
+              <div class="card-header">
+                <h3>Nutrient Deficiency Intelligence</h3>
+                <span class="badge badge-info" id="nutrientEstimateBadge">ESTIMATE</span>
+              </div>
+
+              <div class="nutrient-hero">
+                <div class="hero-top-hypothesis">
+                  <span class="hyp-label">Top Diagnosis:</span>
+                  <span class="hyp-value" id="nutrientTopValue">Magnesium (Mg) Deficiency</span>
+                </div>
+                <div class="hero-metrics">
+                  <span class="metric-pill" id="nutrientConfidencePill">Confidence: High</span>
+                  <span class="metric-pill" id="nutrientSeverityPill">Severity: Moderate (Index: 35)</span>
+                </div>
+              </div>
+
+              <!-- Multi-Hypothesis Likelihood Horizontal Bars -->
+              <div class="chart-block">
+                <label class="form-label">
+                  <strong>Bayesian Hypothesis Likelihood (%):</strong>
+                  <span class="hint-text">Evidence-weighted compatibility, NOT direct tissue lab measurement</span>
+                </label>
+                <div class="hypothesis-bars" id="hypothesisBars"></div>
+              </div>
+
+              <!-- Key Evidence Reasons -->
+              <div class="evidence-block">
+                <label class="form-label"><strong>Key Supporting Evidence:</strong></label>
+                <ul class="evidence-list" id="evidenceList"></ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Grid: Recommended Action & Case Tracking -->
+          <div class="results-grid mt-3">
+            <!-- Recommended Action Card (L1 Human-in-the-loop Approval) -->
+            <div class="card action-card">
+              <div class="card-header">
+                <h3>Recommended Action Plan</h3>
+                <span class="badge badge-danger">L1 Autonomy — Approval Required</span>
+              </div>
+
+              <div class="safety-banner">
+                <span class="shield-icon">🛡️</span>
+                <span><strong>Safety Invariant Enforced:</strong> Physical dosing commands will NOT execute automatically. An operator must click "Approve" below to queue dosing.</span>
+              </div>
+
+              <div class="actions-list" id="actionsList"></div>
+            </div>
+
+            <!-- Case Longitudinal Follow-up Timeline -->
+            <div class="card timeline-card">
+              <div class="card-header">
+                <h3>Case Lifecycle & Re-check Windows</h3>
+                <span class="badge badge-accent" id="caseIdBadge">Case: case_...</span>
+              </div>
+
+              <div class="timeline-visual">
+                <div class="timeline-step done">
+                  <div class="step-circle">1</div>
+                  <div class="step-label">Initial Observation</div>
+                  <div class="step-time">Just now</div>
+                </div>
+                <div class="timeline-connector"></div>
+                <div class="timeline-step active">
+                  <div class="step-circle">2</div>
+                  <div class="step-label">48–72h Chemistry Check</div>
+                  <div class="step-time">Check TDS / pH stability</div>
+                </div>
+                <div class="timeline-connector"></div>
+                <div class="timeline-step">
+                  <div class="step-circle">3</div>
+                  <div class="step-label">5–7d Visual Re-check</div>
+                  <div class="step-time">Inspect new leaf growth</div>
+                </div>
+              </div>
+
+              <div class="timeline-footer mt-3">
+                <p class="hint-text">
+                  Longitudinal recovery tracking: Submit follow-up images on the <strong>Cases & Follow-up</strong> tab to evaluate symptom regression or trigger escalation.
+                </p>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="switchTab('tab-cases')">View Full Case History</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================= -->
+      <!-- TAB 3: CASES & LONGITUDINAL FOLLOW-UP                   -->
+      <!-- ======================================================= -->
+      <section id="tab-cases" class="tab-pane">
+        <div class="card">
+          <div class="card-header">
+            <h2>Plant Health Case Registry</h2>
+            <div class="cases-filters">
+              <button class="btn btn-sm btn-outline active" data-case-filter="all">All</button>
+              <button class="btn btn-sm btn-outline" data-case-filter="OPEN">Open</button>
+              <button class="btn btn-sm btn-outline" data-case-filter="WAIT">Waiting (48h)</button>
+              <button class="btn btn-sm btn-outline" data-case-filter="RESOLVED">Resolved</button>
+              <button class="btn btn-sm btn-outline" data-case-filter="NEEDS_HUMAN">Needs Human</button>
+            </div>
+          </div>
+
+          <div class="table-container">
+            <table class="data-table" id="casesTable">
+              <thead>
+                <tr>
+                  <th>Case ID</th>
+                  <th>Created</th>
+                  <th>Stage</th>
+                  <th>Position</th>
+                  <th>Top Diagnosis</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="casesTableBody">
+                <tr><td colspan="7" class="text-center">Loading cases...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Re-check Modal -->
+        <div class="modal-backdrop" id="recheckModal" style="display: none;">
+          <div class="modal-box">
+            <div class="modal-header">
+              <h3>Upload Follow-Up Photo (Re-check)</h3>
+              <button class="modal-close" id="btnCloseRecheckModal">&times;</button>
+            </div>
+            <div class="modal-body">
+              <p class="hint-text">
+                Submitting a photo allows the system to compare the previous symptom affected fraction against current growth to determine if the plant is <strong>improving</strong>, <strong>stable</strong>, or <strong>worsening</strong>.
+              </p>
+              <input type="hidden" id="recheckCaseId">
+              <div class="form-group mt-2">
+                <label>Select Follow-Up Leaf Image:</label>
+                <input type="file" id="recheckFileInput" accept="image/*" class="form-control">
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button class="btn btn-secondary" id="btnCancelRecheck">Cancel</button>
+              <button class="btn btn-primary" id="btnSubmitRecheck">Run Follow-Up Evaluation</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================= -->
+      <!-- TAB 4: MODEL EVALUATION REPORT                          -->
+      <!-- ======================================================= -->
+      <section id="tab-report" class="tab-pane">
+        <div class="card">
+          <div class="card-header">
+            <h2>Model Training, Evaluation & Benchmarks</h2>
+            <span class="badge badge-accent">Reproducible Artifacts</span>
+          </div>
+
+          <!-- Highlight Metric Cards -->
+          <div class="report-metrics-grid">
+            <div class="report-metric-tile">
+              <span class="tile-label">Exp 3 Unified-12 Test Accuracy</span>
+              <span class="tile-value text-success">97.61%</span>
+              <span class="tile-sub">12 classes (17,960 train / 5,474 test)</span>
+            </div>
+            <div class="report-metric-tile">
+              <span class="tile-label">Exp 3 Macro-F1 Score</span>
+              <span class="tile-value text-success">96.37%</span>
+              <span class="tile-sub">Balanced across all 12 pathologies</span>
+            </div>
+            <div class="report-metric-tile">
+              <span class="tile-label">Cross-Dataset Domain Collapse</span>
+              <span class="tile-value text-danger">72.22% Drop</span>
+              <span class="tile-sub">Exp 2: PV Model on Mendeley Test (97.4% -> 25.2%)</span>
+            </div>
+            <div class="report-metric-tile">
+              <span class="tile-label">Temperature Calibration ECE</span>
+              <span class="tile-value text-accent">96.85% Fix</span>
+              <span class="tile-sub">T = 0.3642 (ECE dropped from 0.2292 to 0.0072)</span>
+            </div>
+          </div>
+
+          <!-- Artifacts Gallery -->
+          <div class="artifacts-section mt-4">
+            <h3>Visual Evaluation Artifacts</h3>
+            <div class="artifacts-grid">
+              <div class="artifact-card">
+                <h4>Exp 3 Unified-12 Confusion Matrix</h4>
+                <img src="/api/artifacts/exp3_unified12/confusion_matrix.png" alt="Exp 3 Confusion Matrix" loading="lazy">
+                <span class="artifact-desc">Test split performance across all 12 classes</span>
+              </div>
+              <div class="artifact-card">
+                <h4>Temperature Calibration Reliability</h4>
+                <img src="/api/artifacts/exp3_unified12/calibration_reliability.png" alt="Calibration Curve" loading="lazy">
+                <span class="artifact-desc">Reliability diagram before and after temperature scaling</span>
+              </div>
+              <div class="artifact-card">
+                <h4>Visual Robustness Degradation</h4>
+                <img src="/api/artifacts/exp3_unified12/robustness_chart.png" alt="Robustness Chart" loading="lazy">
+                <span class="artifact-desc">Macro-F1 response across blur, brightness, and contrast stress</span>
+              </div>
+              <div class="artifact-card">
+                <h4>Grad-CAM Saliency Maps Grid</h4>
+                <img src="/api/artifacts/exp3_unified12/gradcam/gradcam_grid.png" alt="Grad-CAM Grid" loading="lazy">
+                <span class="artifact-desc">Layer-4 convolutional attention on key pathology features</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Raw Model Report Markdown -->
+          <div class="markdown-viewer mt-4" id="markdownViewer">
+            <div class="loading-spinner">Loading full MODEL_REPORT.md...</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================= -->
+      <!-- TAB 5: ABOUT & SYSTEM LIMITS                            -->
+      <!-- ======================================================= -->
+      <section id="tab-about" class="tab-pane">
+        <div class="card">
+          <div class="card-header">
+            <h2>System Limits, Assumptions & Biological Truths</h2>
+            <span class="badge badge-warning">Transparency Disclosure</span>
+          </div>
+
+          <div class="limits-content">
+            <div class="limit-box alert-warning">
+              <h3>1. Visual Perception vs Chemical Measurement</h3>
+              <p>
+                <strong>Vision models estimate visual symptom patterns; they do NOT measure chemical ion concentrations.</strong>
+                Visual leaf chlorosis can be triggered by multiple overlapping factors: nutrient deficiency, root rot, osmotic stress, or pH lockout.
+                The Bayesian engine computes an <em>evidence-weighted compatibility likelihood</em>, never a direct ion test.
+                This software is intended as an operational advisory decision tool and cannot replace accredited ICP-OES leaf tissue laboratory testing.
+              </p>
+            </div>
+
+            <div class="limit-box mt-3">
+              <h3>2. Cross-Dataset Domain Shift Vulnerability</h3>
+              <p>
+                As demonstrated in <strong>Experiment 2</strong>, deep neural networks trained exclusively on laboratory bench photography (PlantVillage) suffer a catastrophic <strong>72.22% accuracy drop</strong> when evaluated against greenhouse images (Mendeley).
+                The active <strong>Exp 3 Unified-12</strong> model was explicitly fine-tuned on a merged multi-source dataset to mitigate this gap.
+              </p>
+            </div>
+
+            <div class="limit-box mt-3">
+              <h3>3. Autonomy Boundaries (L1 Human-in-the-Loop)</h3>
+              <p>
+                In compliance with agricultural safety principles:
+              </p>
+              <ul>
+                <li><strong>No Autonomous Pumping:</strong> Dosing recommendations are marked <code>PENDING_APPROVAL</code>. Physical pumps will never actuate without explicit human confirmation.</li>
+                <li><strong>Step Capping:</strong> Single-dose increments are strictly capped at <strong>100 ppm TDS</strong> to prevent osmotic root shock.</li>
+                <li><strong>Ceiling Safeguard:</strong> Solution TDS is hard-capped at <strong>2500 ppm</strong>.</li>
+                <li><strong>pH Priority Hold:</strong> If pH is outside target (5.5 - 6.5), nutrient additions are suspended until pH is normalized.</li>
+                <li><strong>Disease Priority:</strong> If pathogen symptoms are detected, nutrient dosing is halted to prevent masking fungal/bacterial spread.</li>
+              </ul>
+            </div>
+
+            <div class="limit-box mt-3">
+              <h3>4. Model Provenance & Checkpoint Hashes</h3>
+              <ul>
+                <li><strong>Architecture:</strong> MobileNetV3-Small (FP32 ONNX)</li>
+                <li><strong>Active Checkpoint:</strong> <code>results/exp3_unified12/vision.onnx</code> (6.13 MB)</li>
+                <li><strong>Validation Calibration:</strong> Temperature Scaling $T = 0.3642$</li>
+                <li><strong>Target Host:</strong> Raspberry Pi 4 / Local Edge Server</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <span>Hydroponics AI Perception & Diagnosis Engine v1.0.0</span>
+      <span>•</span>
+      <span>Model: MobileNetV3 Unified-12 (T=0.3642)</span>
+      <span>•</span>
+      <span id="footerDeviceStatus">Device: Polling localhost:8000</span>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

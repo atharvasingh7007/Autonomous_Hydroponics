@@ -1,0 +1,36 @@
+{
+  "total_train_samples": 1466,
+  "n_classes": 6,
+  "raw_counts": {
+    "Bacterial_spot": 61,
+    "Late_blight": 106,
+    "Leaf_Miner": 341,
+    "Magnesium_Deficiency": 681,
+    "Yellow_Leaf_Curl_Virus": 209,
+    "healthy": 68
+  },
+  "raw_priors": {
+    "Bacterial_spot": 0.04161,
+    "Late_blight": 0.072306,
+    "Leaf_Miner": 0.232606,
+    "Magnesium_Deficiency": 0.464529,
+    "Yellow_Leaf_Curl_Virus": 0.142565,
+    "healthy": 0.046385
+  },
+  "class_weights": {
+    "Bacterial_spot": 4.0055,
+    "Late_blight": 2.305,
+    "Leaf_Miner": 0.7165,
+    "Magnesium_Deficiency": 0.3588,
+    "Yellow_Leaf_Curl_Virus": 1.1691,
+    "healthy": 3.5931
+  },
+  "effective_priors": {
+    "Bacterial_spot": 0.166667,
+    "Late_blight": 0.166667,
+    "Leaf_Miner": 0.166667,
+    "Magnesium_Deficiency": 0.166667,
+    "Yellow_Leaf_Curl_Virus": 0.166667,
+    "healthy": 0.166667
+  }
+}

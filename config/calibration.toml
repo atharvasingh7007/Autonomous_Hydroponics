@@ -1,0 +1,20 @@
+[vision]
+temperature = 0.5790
+ece_before = 0.1054
+ece_after = 0.0152
+nll_before = 0.2223
+nll_after = 0.1343
+
+[exp1_mendeley7]
+temperature = 0.4956
+ece_before = 0.2015
+ece_after = 0.0231
+nll_before = 0.5651
+nll_after = 0.4079
+
+[exp3_unified12]
+temperature = 0.3642
+ece_before = 0.2292
+ece_after = 0.0072
+nll_before = 0.3345
+nll_after = 0.0778

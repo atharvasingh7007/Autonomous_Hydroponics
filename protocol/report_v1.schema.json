@@ -1,0 +1,663 @@
+{
+  "$defs": {
+    "ActionItem": {
+      "properties": {
+        "type": {
+          "description": "Action type: RAISE_STRENGTH, PH_CORRECT, DILUTE, WARN, INSPECT_DISEASE, MONITOR",
+          "title": "Type",
+          "type": "string"
+        },
+        "delta_ppm": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "TDS adjustment in ppm if applicable",
+          "title": "Delta Ppm"
+        },
+        "from_ppm": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Current solution TDS",
+          "title": "From Ppm"
+        },
+        "to_ppm": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Target post-dose TDS",
+          "title": "To Ppm"
+        },
+        "ml_each_stock_A_and_B": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Stock concentrate ml for each bottle (A and B)",
+          "title": "Ml Each Stock A And B"
+        },
+        "reservoir_litres": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Configured reservoir volume in litres",
+          "title": "Reservoir Litres"
+        },
+        "direction": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "UP or DOWN for pH adjustment",
+          "title": "Direction"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Action description or caution",
+          "title": "Note"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Direct rationale for action",
+          "title": "Reason"
+        },
+        "status": {
+          "default": "PENDING_APPROVAL",
+          "description": "'PENDING_APPROVAL', 'APPROVED', or 'DISPATCHED'",
+          "title": "Status",
+          "type": "string"
+        },
+        "action_id": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Database action identifier for human approval",
+          "title": "Action Id"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "title": "ActionItem",
+      "type": "object"
+    },
+    "ActionReport": {
+      "properties": {
+        "actions": {
+          "description": "List of proposed safety-bounded actions",
+          "items": {
+            "$ref": "#/$defs/ActionItem"
+          },
+          "title": "Actions",
+          "type": "array"
+        },
+        "hold_nutrient_change": {
+          "description": "Whether dosing is blocked due to pH or disease priority",
+          "title": "Hold Nutrient Change",
+          "type": "boolean"
+        },
+        "recheck_hours": {
+          "default": 48,
+          "description": "Chemistry stabilization re-check window in hours",
+          "title": "Recheck Hours",
+          "type": "integer"
+        },
+        "plant_recheck_hours": {
+          "default": 120,
+          "description": "Plant growth re-check window in hours (5-7 days)",
+          "title": "Plant Recheck Hours",
+          "type": "integer"
+        },
+        "requires_approval": {
+          "default": true,
+          "description": "L1 Autonomy invariant: dosing requires human approval",
+          "title": "Requires Approval",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "actions",
+        "hold_nutrient_change"
+      ],
+      "title": "ActionReport",
+      "type": "object"
+    },
+    "CandidateScore": {
+      "properties": {
+        "class": {
+          "description": "Disease or health classification",
+          "title": "Class",
+          "type": "string"
+        },
+        "prob": {
+          "description": "Calibrated confidence (0.0 to 1.0)",
+          "title": "Prob",
+          "type": "number"
+        }
+      },
+      "required": [
+        "class",
+        "prob"
+      ],
+      "title": "CandidateScore",
+      "type": "object"
+    },
+    "CaseReport": {
+      "properties": {
+        "id": {
+          "description": "Unique case identifier",
+          "title": "Id",
+          "type": "string"
+        },
+        "status": {
+          "description": "Current case status (OPEN, WAIT, REEVALUATE, RESOLVED, etc.)",
+          "title": "Status",
+          "type": "string"
+        },
+        "check_windows": {
+          "$ref": "#/$defs/CaseWindows",
+          "description": "Recommended follow-up windows"
+        }
+      },
+      "required": [
+        "id",
+        "status"
+      ],
+      "title": "CaseReport",
+      "type": "object"
+    },
+    "CaseWindows": {
+      "properties": {
+        "chemistry_hours_min": {
+          "default": 48,
+          "description": "Minimum hours before chemistry recheck",
+          "title": "Chemistry Hours Min",
+          "type": "integer"
+        },
+        "chemistry_hours_max": {
+          "default": 72,
+          "description": "Maximum hours before chemistry recheck",
+          "title": "Chemistry Hours Max",
+          "type": "integer"
+        },
+        "visual_days_min": {
+          "default": 5,
+          "description": "Minimum days before new growth visual recheck",
+          "title": "Visual Days Min",
+          "type": "integer"
+        },
+        "visual_days_max": {
+          "default": 7,
+          "description": "Maximum days before new growth visual recheck",
+          "title": "Visual Days Max",
+          "type": "integer"
+        }
+      },
+      "title": "CaseWindows",
+      "type": "object"
+    },
+    "DiseaseReport": {
+      "properties": {
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Primary detected disease name, or None if healthy",
+          "title": "Name"
+        },
+        "confidence": {
+          "description": "Confidence probability of primary disease (0.0 to 1.0)",
+          "title": "Confidence",
+          "type": "number"
+        },
+        "is_disease": {
+          "description": "Whether disease priority threshold was reached",
+          "title": "Is Disease",
+          "type": "boolean"
+        },
+        "top3": {
+          "description": "Top 3 predicted vision classes with calibrated probabilities",
+          "items": {
+            "$ref": "#/$defs/CandidateScore"
+          },
+          "title": "Top3",
+          "type": "array"
+        },
+        "cure_steps": {
+          "description": "Hydroponic cultural sanitation/pruning care steps (DRAFT - needs agronomist review)",
+          "items": {
+            "type": "string"
+          },
+          "title": "Cure Steps",
+          "type": "array"
+        },
+        "source_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "University extension / academic citation URL",
+          "title": "Source Url"
+        },
+        "disclaimer": {
+          "default": "DRAFT: Educational hydroponic cultural suggestions. Consult IPM specialist before treating.",
+          "description": "Disclaimer on care recommendations",
+          "title": "Disclaimer",
+          "type": "string"
+        }
+      },
+      "required": [
+        "confidence",
+        "is_disease",
+        "top3"
+      ],
+      "title": "DiseaseReport",
+      "type": "object"
+    },
+    "EnvironmentReport": {
+      "properties": {
+        "sensors": {
+          "additionalProperties": {
+            "$ref": "#/$defs/SensorStatus"
+          },
+          "description": "Individual sensor statuses",
+          "title": "Sensors",
+          "type": "object"
+        },
+        "ppfd": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Photosynthetic Photon Flux Density in umol/m^2/s (derived from lux)",
+          "title": "Ppfd"
+        },
+        "dli": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Daily Light Integral in mol/m^2/day (derived from PPFD and 16h photoperiod)",
+          "title": "Dli"
+        },
+        "rules_fired": {
+          "description": "Sensor rules triggered in nutrient engine",
+          "items": {
+            "type": "string"
+          },
+          "title": "Rules Fired",
+          "type": "array"
+        }
+      },
+      "required": [
+        "sensors"
+      ],
+      "title": "EnvironmentReport",
+      "type": "object"
+    },
+    "ImageQualitySchema": {
+      "properties": {
+        "passed": {
+          "description": "Whether image passed quality threshold",
+          "title": "Passed",
+          "type": "boolean"
+        },
+        "blur_score": {
+          "description": "Laplacian variance sharpness metric",
+          "title": "Blur Score",
+          "type": "number"
+        },
+        "brightness": {
+          "description": "Mean luminance (0-255)",
+          "title": "Brightness",
+          "type": "number"
+        },
+        "contrast": {
+          "description": "Luminance standard deviation",
+          "title": "Contrast",
+          "type": "number"
+        },
+        "leaf_present_ratio": {
+          "description": "Ratio of segmented leaf area (0.0 to 1.0)",
+          "title": "Leaf Present Ratio",
+          "type": "number"
+        },
+        "warnings": {
+          "description": "Quality warnings if any",
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "passed",
+        "blur_score",
+        "brightness",
+        "contrast",
+        "leaf_present_ratio"
+      ],
+      "title": "ImageQualitySchema",
+      "type": "object"
+    },
+    "LimitsReport": {
+      "properties": {
+        "assumptions": {
+          "description": "Explicit system boundaries and biological assumptions",
+          "items": {
+            "type": "string"
+          },
+          "title": "Assumptions",
+          "type": "array"
+        },
+        "cannot_replace_lab": {
+          "default": "This software does not replace an accredited ICP-OES leaf tissue test or pathogen culture plate.",
+          "description": "Clinical disclaimer",
+          "title": "Cannot Replace Lab",
+          "type": "string"
+        },
+        "warnings": {
+          "description": "Context-specific warnings",
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        }
+      },
+      "title": "LimitsReport",
+      "type": "object"
+    },
+    "NutrientReport": {
+      "properties": {
+        "probability_pct": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "description": "Bayesian likelihood percentage across nutrient deficiency hypotheses",
+          "title": "Probability Pct",
+          "type": "object"
+        },
+        "top": {
+          "description": "Most likely deficiency hypothesis or 'healthy'",
+          "title": "Top",
+          "type": "string"
+        },
+        "runner_up": {
+          "description": "Second most likely hypothesis",
+          "title": "Runner Up",
+          "type": "string"
+        },
+        "confidence": {
+          "description": "Confidence band: 'high', 'medium', or 'low'",
+          "title": "Confidence",
+          "type": "string"
+        },
+        "reasons": {
+          "description": "Key evidence factors supporting top hypothesis",
+          "items": {
+            "type": "string"
+          },
+          "title": "Reasons",
+          "type": "array"
+        },
+        "severity": {
+          "$ref": "#/$defs/NutrientSeverity",
+          "description": "Visual symptom severity metrics"
+        },
+        "strength_gap_pct": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Percentage gap between stage target TDS and measured TDS",
+          "title": "Strength Gap Pct"
+        },
+        "estimate_label": {
+          "default": "ESTIMATE from an assumption-based rule model, not a direct measurement",
+          "description": "Required estimate badge for all nutrient outputs",
+          "title": "Estimate Label",
+          "type": "string"
+        }
+      },
+      "required": [
+        "probability_pct",
+        "top",
+        "runner_up",
+        "confidence",
+        "severity"
+      ],
+      "title": "NutrientReport",
+      "type": "object"
+    },
+    "NutrientSeverity": {
+      "properties": {
+        "tier": {
+          "description": "'mild', 'moderate', or 'severe'",
+          "title": "Tier",
+          "type": "string"
+        },
+        "affected_fraction": {
+          "description": "Estimated symptomatic fraction of canopy (0.0 to 1.0)",
+          "title": "Affected Fraction",
+          "type": "number"
+        },
+        "index_0_100": {
+          "description": "Scaled visual severity index (0 to 100)",
+          "title": "Index 0 100",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "tier",
+        "affected_fraction",
+        "index_0_100"
+      ],
+      "title": "NutrientSeverity",
+      "type": "object"
+    },
+    "ProvenanceReport": {
+      "properties": {
+        "model_id": {
+          "default": "exp3_unified12",
+          "description": "Model architecture identifier",
+          "title": "Model Id",
+          "type": "string"
+        },
+        "version": {
+          "default": "1.0.0",
+          "description": "Pipeline schema version",
+          "title": "Version",
+          "type": "string"
+        },
+        "onnx_path": {
+          "default": "results/exp3_unified12/vision.onnx",
+          "description": "Active vision ONNX model path",
+          "title": "Onnx Path",
+          "type": "string"
+        },
+        "temperature": {
+          "default": 0.3642,
+          "description": "Optimal temperature scaling parameter",
+          "title": "Temperature",
+          "type": "number"
+        },
+        "calibrated": {
+          "default": true,
+          "description": "Whether temperature scaling was applied",
+          "title": "Calibrated",
+          "type": "boolean"
+        },
+        "timestamp": {
+          "description": "UTC ISO timestamp of analysis",
+          "title": "Timestamp",
+          "type": "string"
+        }
+      },
+      "required": [
+        "timestamp"
+      ],
+      "title": "ProvenanceReport",
+      "type": "object"
+    },
+    "SensorStatus": {
+      "properties": {
+        "value": {
+          "description": "Measured sensor value",
+          "title": "Value",
+          "type": "number"
+        },
+        "status": {
+          "description": "'ok', 'low', or 'high'",
+          "title": "Status",
+          "type": "string"
+        },
+        "target_range": {
+          "description": "Target range description",
+          "title": "Target Range",
+          "type": "string"
+        },
+        "unit": {
+          "description": "Measurement unit (e.g. ppm, pH, \u00b0C, %)",
+          "title": "Unit",
+          "type": "string"
+        }
+      },
+      "required": [
+        "value",
+        "status",
+        "target_range",
+        "unit"
+      ],
+      "title": "SensorStatus",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "version": {
+      "default": "v1",
+      "description": "Report schema version string",
+      "title": "Version",
+      "type": "string"
+    },
+    "image_quality": {
+      "$ref": "#/$defs/ImageQualitySchema"
+    },
+    "disease": {
+      "$ref": "#/$defs/DiseaseReport"
+    },
+    "nutrient": {
+      "$ref": "#/$defs/NutrientReport"
+    },
+    "environment": {
+      "$ref": "#/$defs/EnvironmentReport"
+    },
+    "action": {
+      "$ref": "#/$defs/ActionReport"
+    },
+    "case": {
+      "$ref": "#/$defs/CaseReport"
+    },
+    "provenance": {
+      "$ref": "#/$defs/ProvenanceReport"
+    },
+    "limits": {
+      "$ref": "#/$defs/LimitsReport"
+    }
+  },
+  "required": [
+    "image_quality",
+    "disease",
+    "nutrient",
+    "environment",
+    "action",
+    "case",
+    "provenance",
+    "limits"
+  ],
+  "title": "ReportV1",
+  "type": "object"
+}

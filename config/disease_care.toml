@@ -1,0 +1,156 @@
+# config/disease_care.toml — Hydroponic tomato disease and pest care protocols
+# Status: DRAFT (requires human agronomist review before clinical/commercial deployment)
+# All guidelines prioritize non-chemical hydroponic cultural controls (humidity, airflow, sanitation, pruning).
+# NO pesticide brands or chemical dosing are specified.
+
+[meta]
+status = "DRAFT (assumption / general agronomic consensus)"
+disclaimer = "These care guidelines are educational suggestions from published university extension services. Always consult an IPM specialist."
+last_reviewed = "2026-11-21"
+
+[care.Bacterial_spot]
+name = "Bacterial Spot (Xanthomonas spp.)"
+type = "Bacterial Pathology"
+summary = "Dark water-soaked leaf lesions that turn necrotic. Thrives in warm, humid conditions with free moisture on leaves."
+hydroponic_cure_steps = [
+    "Immediately sanitize shears and prune severely infected lower leaves; bag and discard outside the greenhouse.",
+    "Eliminate any overhead splashing or condensation drips from cooling pads/ceilings that wet foliage.",
+    "Increase horizontal airflow (HAF fans) and lower relative humidity below 70% to eliminate leaf wetness duration.",
+    "Sanitize reservoir and plumbing during solution changeover with agricultural-grade hydrogen peroxide (H2O2) or peracetic acid.",
+    "Isolate symptomatic towers from healthy crops to prevent aerosolized water droplet transmission."
+]
+source_url = "https://extension.psu.edu/bacterial-spot-of-tomato"
+
+[care.Early_blight]
+name = "Early Blight (Alternaria solani)"
+type = "Fungal Pathology"
+summary = "Concentric 'target-ring' brown lesions primarily appearing first on older lower leaves."
+hydroponic_cure_steps = [
+    "Prune and safely discard all infected lower canopy leaves where target lesions appear.",
+    "Ensure grow lights and vertical fans provide adequate canopy drying; leaf surfaces must remain dry for fungal spores to fail germination.",
+    "Reduce indoor relative humidity to below 65% during daytime hours.",
+    "Maintain balanced potassium and nitrogen nutrition; plant stress and nutrient exhaustion accelerate Alternaria invasion.",
+    "Disinfect tower support poles and clips between grow cycles."
+]
+source_url = "https://extension.umn.edu/disease-management/early-blight-tomato"
+
+[care.Late_blight]
+name = "Late Blight (Phytophthora infestans)"
+type = "Oomycete Pathology"
+summary = "Rapidly spreading pale/greasy water-soaked patches that turn purplish-brown with white sporulation under humid canopy."
+hydroponic_cure_steps = [
+    "CRITICAL: Late blight is an aggressive systemic threat. Remove heavily infected plants immediately to protect the entire facility.",
+    "Raise greenhouse temperature above 24°C (75°F) if possible and drop relative humidity below 60% (spores require free moisture and cool temps).",
+    "Inspect incoming seedlings and isolate new plant introductions.",
+    "Flush and scrub irrigation channels, sump tanks, and drippers with an EPA-registered greenhouse disinfectant.",
+    "Never wet foliage during nutrient tank top-ups."
+]
+source_url = "https://extension.psu.edu/late-blight-on-tomatoes"
+
+[care.Leaf_Mold]
+name = "Leaf Mold (Passalora fulva)"
+type = "Fungal Pathology"
+summary = "Pale green or yellowish blotches on leaf upper surfaces with olive-green velvety fungal down underneath."
+hydroponic_cure_steps = [
+    "Leaf mold is almost exclusively a high-humidity greenhouse disease; ventilate and lower relative humidity below 80%.",
+    "Increase spacing between vertical grow towers to improve light penetration and air movement.",
+    "Strip lower foliage up to the current fruiting truss to enhance vertical air passage.",
+    "Run exhaust fans continuously during cool night cycles to prevent dew point condensation on leaves."
+]
+source_url = "https://extension.umn.edu/disease-management/leaf-mold-tomato"
+
+[care.Septoria_leaf_spot]
+name = "Septoria Leaf Spot (Septoria lycopersici)"
+type = "Fungal Pathology"
+summary = "Numerous circular spots with dark brown margins and gray centers containing tiny dark specks (pycnidia)."
+hydroponic_cure_steps = [
+    "Carefully pluck infected lower leaves into a closed plastic bag to prevent dislodging fungal pycnidia.",
+    "Eliminate splashing water and wipe down tower vertical surfaces.",
+    "Improve air circulation using oscillating fans positioned across the plant canopy.",
+    "Clean and sanitize work gloves and scissors between touching different vertical towers."
+]
+source_url = "https://extension.psu.edu/septoria-leaf-spot-on-tomato"
+
+[care.Spider_mites]
+name = "Two-Spotted Spider Mite (Tetranychus urticae)"
+type = "Arachnid Pest"
+summary = "Fine yellow stippling or bronzing on leaves accompanied by delicate silken webbing under leaves."
+hydroponic_cure_steps = [
+    "Increase ambient relative humidity moderately (60-70%) as spider mites reproduce exponentially in hot, dry air.",
+    "Wipe or rinse infested leaf undersides with mild potassium soap or plain purified water to physically disrupt colonies.",
+    "Introduce biological predatory mites (e.g., Phytoseiulus persimilis or Neoseiulus californicus) into the grow room.",
+    "Inspect intake air filters and seal greenhouse entry points."
+]
+source_url = "https://extension.colostate.edu/topic-areas/insects/spider-mites-5-507/"
+
+[care.Target_Spot]
+name = "Target Spot (Corynespora cassiicola)"
+type = "Fungal Pathology"
+summary = "Pinpoint brown spots that enlarge to circular necrotic lesions with subtle concentric rings."
+hydroponic_cure_steps = [
+    "Prune lower canopy leaves showing target spots to stop spore production.",
+    "Avoid condensation on leaf blades by maintaining adequate nighttime greenhouse heating.",
+    "Ensure exhaust ventilation cycles air before sunset to purge moisture transpired during light hours.",
+    "Avoid high canopy density; prune vegetative suckers to improve air penetration."
+]
+source_url = "https://edis.ifas.ufl.edu/publication/PP337"
+
+[care.Yellow_Leaf_Curl_Virus]
+name = "Tomato Yellow Leaf Curl Virus (TYLCV)"
+type = "Viral Pathology (Whitefly Vectored)"
+summary = "Severe stunting, erect cupped leaves, interveinal chlorosis, and complete flower abscission."
+hydroponic_cure_steps = [
+    "Viral infections cannot be cured with nutrient or chemical treatments; affected plants must be culled if severely stunted.",
+    "Control the vector: install yellow sticky cards to detect and trap whiteflies (Bemisia tabaci).",
+    "Fit 50-mesh insect screening over all greenhouse air intake and exhaust vents.",
+    "Release beneficial parasitic wasps (Encarsia formosa or Eretmocerus eremicus) to control whitefly populations."
+]
+source_url = "https://entnemdept.ufl.edu/creatures/veg/leaf/tomato_yellow_leaf_curl_virus.htm"
+
+[care.Mosaic_virus]
+name = "Tomato Mosaic Virus (ToMV)"
+type = "Viral Pathology (Mechanically Vectored)"
+summary = "Mottled light and dark green mosaic patterns on foliage, leaf distortion, and fern-like leaves."
+hydroponic_cure_steps = [
+    "ToMV is spread mechanically on hands, tools, and clothing. Strict greenhouse sanitation is mandatory.",
+    "Wash hands thoroughly with 20% non-fat dry milk or soap solution before handling plants (milk denatures viral protein).",
+    "Discard severely distorted plants; do not compost.",
+    "Disinfect all pruning shears and plastic plant clips with 10% trisodium phosphate (TSP) or 10% bleach solution."
+]
+source_url = "https://extension.umn.edu/disease-management/tomato-mosaic-virus-and-tobacco-mosaic-virus"
+
+[care.Leaf_Miner]
+name = "Leaf Miner (Liriomyza spp.)"
+type = "Insect Pest"
+summary = "Irregular winding white serpentine mines or tunnels through the leaf mesophyll caused by larvae feeding."
+hydroponic_cure_steps = [
+    "Crush active larvae inside leaf tunnels by hand or prune leaves with excessive tunneling.",
+    "Hang yellow sticky cards directly above the plant canopy to capture adult leafminer flies.",
+    "Introduce parasitic wasps (Diglyphus isaea) which parasitize leafminer larvae inside the leaf tissue.",
+    "Clean floor debris and ensure no pupae survive in reservoir covers or drain troughs."
+]
+source_url = "https://extension.colostate.edu/topic-areas/insects/leafminers-5-548/"
+
+[care.Magnesium_Deficiency]
+name = "Magnesium (Mg) Deficiency"
+type = "Nutritional Deficiency (Mobile Element)"
+summary = "Distinct interveinal chlorosis (yellowing between green veins) appearing primarily on older and middle leaves."
+hydroponic_cure_steps = [
+    "Check root-zone pH: acidic pH (<5.5) inhibits magnesium uptake even when abundant in solution.",
+    "Check Potassium (K) and Calcium (Ca) levels: excessive K or Ca in solution competes antagonistically with Mg absorption.",
+    "If solution strength is below target, raise base nutrient A&B concentration.",
+    "For targeted correction, administer agricultural magnesium sulfate (Epsom salt, MgSO4·7H2O) at 1 to 2 grams per 10 litres, or apply a gentle foliar spray (1% Epsom salt solution).",
+    "Re-check new growth progression after 5 to 7 days."
+]
+source_url = "https://edis.ifas.ufl.edu/publication/EP143"
+
+[care.healthy]
+name = "Healthy Plant"
+type = "Optimal Physiological State"
+summary = "Vigorous green foliage with normal venation, turgor, and no macroscopic pathogen or deficiency lesions."
+hydroponic_cure_steps = [
+    "Maintain current target EC/TDS and pH within optimal stage bands.",
+    "Continue regular daily sensor logging and sanitation routines.",
+    "Inspect weekly for early pest scouting on leaf undersides."
+]
+source_url = "https://extension.psu.edu/hydroponics-vegetable-production"

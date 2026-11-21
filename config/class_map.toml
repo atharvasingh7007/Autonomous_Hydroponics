@@ -1,0 +1,90 @@
+# config/class_map.toml — Common taxonomy for Hydroponics AI tomato disease & deficiency
+# Unifies PlantVillage (10 classes) and Mendeley Data (7 classes, DOI 10.17632/jttrv2w27r.2).
+
+[meta]
+version = "1.0.0"
+date = "2026-11-21"
+description = "Canonical 12-class tomato disease and nutrient deficiency taxonomy"
+
+[taxonomy]
+# 5 classes present in both datasets
+shared = [
+    "Bacterial_spot",
+    "Early_blight",
+    "Late_blight",
+    "Yellow_Leaf_Curl_Virus",
+    "healthy",
+]
+
+# 2 classes present only in Mendeley dataset
+mendeley_only = [
+    "Leaf_Miner",
+    "Magnesium_Deficiency",
+]
+
+# 5 classes present only in PlantVillage dataset
+plantvillage_only = [
+    "Leaf_Mold",
+    "Mosaic_virus",
+    "Septoria_leaf_spot",
+    "Spider_mites",
+    "Target_Spot",
+]
+
+# Mendeley 7-class view (for exp1_mendeley7)
+mendeley7_classes = [
+    "Bacterial_spot",
+    "Early_blight",
+    "Late_blight",
+    "Leaf_Miner",
+    "Magnesium_Deficiency",
+    "Yellow_Leaf_Curl_Virus",
+    "healthy",
+]
+
+# Unified 12-class view (for exp3_unified12)
+unified12_classes = [
+    "Bacterial_spot",
+    "Early_blight",
+    "Late_blight",
+    "Leaf_Miner",
+    "Leaf_Mold",
+    "Magnesium_Deficiency",
+    "Mosaic_virus",
+    "Septoria_leaf_spot",
+    "Spider_mites",
+    "Target_Spot",
+    "Yellow_Leaf_Curl_Virus",
+    "healthy",
+]
+
+[sources.plantvillage]
+name = "PlantVillage"
+description = "PlantVillage tomato subset (10 classes), lab-bench photographs"
+raw_folder = "DATASETS/Plant_leave_diseases_dataset_without_augmentation"
+
+[sources.plantvillage.mapping]
+Tomato___Bacterial_spot = "Bacterial_spot"
+Tomato___Early_blight = "Early_blight"
+Tomato___Late_blight = "Late_blight"
+Tomato___Leaf_Mold = "Leaf_Mold"
+Tomato___Septoria_leaf_spot = "Septoria_leaf_spot"
+"Tomato___Spider_mites Two-spotted_spider_mite" = "Spider_mites"
+Tomato___Target_Spot = "Target_Spot"
+Tomato___Tomato_mosaic_virus = "Mosaic_virus"
+Tomato___Tomato_Yellow_Leaf_Curl_Virus = "Yellow_Leaf_Curl_Virus"
+Tomato___healthy = "healthy"
+
+[sources.mendeley]
+name = "Mendeley Tomato Dataset"
+description = "Mendeley Data DOI 10.17632/jttrv2w27r.2 (7 classes)"
+raw_folder = "DATASETS/tomato_dataset"
+
+[sources.mendeley.mapping]
+Bacterial_Spot = "Bacterial_spot"
+Early_Blight = "Early_blight"
+Healthy = "healthy"
+Late_Blight = "Late_blight"
+Leaf_Miner_Flies = "Leaf_Miner"
+Magnesium_Deficiency = "Magnesium_Deficiency"
+Yellow_Leaf_Curl_Virus = "Yellow_Leaf_Curl_Virus"

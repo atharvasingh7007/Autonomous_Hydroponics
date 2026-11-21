@@ -1,0 +1,46 @@
+{
+  "properties": {
+    "command_id": {
+      "description": "Unique command identifier",
+      "title": "Command Id",
+      "type": "string"
+    },
+    "action": {
+      "description": "Command action type (e.g. RAISE_STRENGTH, PH_CORRECT)",
+      "title": "Action",
+      "type": "string"
+    },
+    "pump_A_ml": {
+      "default": 0.0,
+      "description": "Volume for pump A in ml",
+      "minimum": 0.0,
+      "title": "Pump A Ml",
+      "type": "number"
+    },
+    "pump_B_ml": {
+      "default": 0.0,
+      "description": "Volume for pump B in ml",
+      "minimum": 0.0,
+      "title": "Pump B Ml",
+      "type": "number"
+    },
+    "duration_ms": {
+      "default": 5000,
+      "description": "Pump actuation duration in ms",
+      "title": "Duration Ms",
+      "type": "integer"
+    },
+    "reason": {
+      "default": "",
+      "description": "Safety rationale for the command",
+      "title": "Reason",
+      "type": "string"
+    }
+  },
+  "required": [
+    "command_id",
+    "action"
+  ],
+  "title": "CommandPayload",
+  "type": "object"
+}

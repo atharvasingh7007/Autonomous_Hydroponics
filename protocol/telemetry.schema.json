@@ -1,0 +1,87 @@
+{
+  "properties": {
+    "device_id": {
+      "default": "esp32_tower_01",
+      "description": "Hardware device identifier",
+      "title": "Device Id",
+      "type": "string"
+    },
+    "timestamp": {
+      "description": "UTC ISO timestamp from device RTC",
+      "title": "Timestamp",
+      "type": "string"
+    },
+    "ph": {
+      "description": "Measured solution pH",
+      "maximum": 14.0,
+      "minimum": 0.0,
+      "title": "Ph",
+      "type": "number"
+    },
+    "tds": {
+      "description": "Measured solution TDS in ppm",
+      "maximum": 5000.0,
+      "minimum": 0.0,
+      "title": "Tds",
+      "type": "number"
+    },
+    "water_c": {
+      "description": "Reservoir temperature in Celsius",
+      "maximum": 60.0,
+      "minimum": -10.0,
+      "title": "Water C",
+      "type": "number"
+    },
+    "air_c": {
+      "description": "Canopy air temperature in Celsius",
+      "maximum": 60.0,
+      "minimum": -10.0,
+      "title": "Air C",
+      "type": "number"
+    },
+    "rh": {
+      "description": "Relative humidity in percent",
+      "maximum": 100.0,
+      "minimum": 0.0,
+      "title": "Rh",
+      "type": "number"
+    },
+    "lux": {
+      "anyOf": [
+        {
+          "minimum": 0.0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Canopy illumination in lux",
+      "title": "Lux"
+    },
+    "battery_v": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Device supply voltage",
+      "title": "Battery V"
+    }
+  },
+  "required": [
+    "timestamp",
+    "ph",
+    "tds",
+    "water_c",
+    "air_c",
+    "rh"
+  ],
+  "title": "TelemetryPayload",
+  "type": "object"
+}

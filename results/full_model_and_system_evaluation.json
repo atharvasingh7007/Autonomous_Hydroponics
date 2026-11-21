@@ -1,0 +1,226 @@
+{
+  "vision_dataset_eval": {
+    "n_samples": 2000,
+    "eval_time_sec": 47.04,
+    "ms_per_image": 23.52,
+    "fp32_accuracy": 0.973,
+    "int8_accuracy": 0.096,
+    "top3_accuracy": 0.9995,
+    "fp32_int8_agreement": 0.1005,
+    "mean_conf_fp32_correct": 0.8657,
+    "mean_conf_fp32_wrong": 0.503,
+    "top_confusions": [
+      {
+        "count": 16,
+        "true": "Tomato___Spider_mites Two-spotted_spider_mite",
+        "predicted": "Tomato___Target_Spot"
+      },
+      {
+        "count": 6,
+        "true": "Tomato___Early_blight",
+        "predicted": "Tomato___Target_Spot"
+      },
+      {
+        "count": 5,
+        "true": "Tomato___Early_blight",
+        "predicted": "Tomato___Late_blight"
+      },
+      {
+        "count": 5,
+        "true": "Tomato___Leaf_Mold",
+        "predicted": "Tomato___Late_blight"
+      },
+      {
+        "count": 4,
+        "true": "Tomato___Spider_mites Two-spotted_spider_mite",
+        "predicted": "Tomato___healthy"
+      },
+      {
+        "count": 3,
+        "true": "Tomato___Target_Spot",
+        "predicted": "Tomato___healthy"
+      },
+      {
+        "count": 3,
+        "true": "Tomato___Tomato_mosaic_virus",
+        "predicted": "Tomato___Spider_mites Two-spotted_spider_mite"
+      },
+      {
+        "count": 2,
+        "true": "Tomato___Early_blight",
+        "predicted": "Tomato___Bacterial_spot"
+      },
+      {
+        "count": 1,
+        "true": "Tomato___Early_blight",
+        "predicted": "Tomato___Septoria_leaf_spot"
+      },
+      {
+        "count": 1,
+        "true": "Tomato___Early_blight",
+        "predicted": "Tomato___healthy"
+      }
+    ],
+    "class_counts": {
+      "Tomato___Bacterial_spot": 2127,
+      "Tomato___Early_blight": 1000,
+      "Tomato___Late_blight": 1909,
+      "Tomato___Leaf_Mold": 952,
+      "Tomato___Septoria_leaf_spot": 1771,
+      "Tomato___Spider_mites Two-spotted_spider_mite": 1676,
+      "Tomato___Target_Spot": 1404,
+      "Tomato___Tomato_Yellow_Leaf_Curl_Virus": 5357,
+      "Tomato___Tomato_mosaic_virus": 373,
+      "Tomato___healthy": 1591
+    },
+    "classification_report_fp32": {
+      "Tomato___Bacterial_spot": {
+        "precision": 0.9900990099009901,
+        "recall": 1.0,
+        "f1-score": 0.9950248756218906,
+        "support": 200.0
+      },
+      "Tomato___Early_blight": {
+        "precision": 0.9946236559139785,
+        "recall": 0.925,
+        "f1-score": 0.9585492227979274,
+        "support": 200.0
+      },
+      "Tomato___Late_blight": {
+        "precision": 0.9473684210526315,
+        "recall": 0.99,
+        "f1-score": 0.9682151589242054,
+        "support": 200.0
+      },
+      "Tomato___Leaf_Mold": {
+        "precision": 1.0,
+        "recall": 0.965,
+        "f1-score": 0.9821882951653944,
+        "support": 200.0
+      },
+      "Tomato___Septoria_leaf_spot": {
+        "precision": 0.9851485148514851,
+        "recall": 0.995,
+        "f1-score": 0.9900497512437811,
+        "support": 200.0
+      },
+      "Tomato___Spider_mites Two-spotted_spider_mite": {
+        "precision": 0.9782608695652174,
+        "recall": 0.9,
+        "f1-score": 0.9375,
+        "support": 200.0
+      },
+      "Tomato___Target_Spot": {
+        "precision": 0.8904109589041096,
+        "recall": 0.975,
+        "f1-score": 0.9307875894988067,
+        "support": 200.0
+      },
+      "Tomato___Tomato_Yellow_Leaf_Curl_Virus": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 200.0
+      },
+      "Tomato___Tomato_mosaic_virus": {
+        "precision": 1.0,
+        "recall": 0.98,
+        "f1-score": 0.98989898989899,
+        "support": 200.0
+      },
+      "Tomato___healthy": {
+        "precision": 0.9569377990430622,
+        "recall": 1.0,
+        "f1-score": 0.9779951100244498,
+        "support": 200.0
+      },
+      "accuracy": 0.973,
+      "macro avg": {
+        "precision": 0.9742849229231474,
+        "recall": 0.9730000000000001,
+        "f1-score": 0.9730208993175445,
+        "support": 2000.0
+      },
+      "weighted avg": {
+        "precision": 0.9742849229231474,
+        "recall": 0.973,
+        "f1-score": 0.9730208993175445,
+        "support": 2000.0
+      }
+    }
+  },
+  "vision_ood": {
+    "pure_black (0,0,0)": {
+      "predicted_class": "Tomato___Late_blight",
+      "confidence": 0.3293,
+      "is_overconfident": false
+    },
+    "pure_white (255,255,255)": {
+      "predicted_class": "Tomato___Late_blight",
+      "confidence": 0.791,
+      "is_overconfident": false
+    },
+    "pure_green (0,255,0)": {
+      "predicted_class": "Tomato___Late_blight",
+      "confidence": 0.3184,
+      "is_overconfident": false
+    },
+    "pure_blue (0,0,255)": {
+      "predicted_class": "Tomato___Late_blight",
+      "confidence": 0.4108,
+      "is_overconfident": false
+    },
+    "random_noise": {
+      "predicted_class": "Tomato___Septoria_leaf_spot",
+      "confidence": 0.3558,
+      "is_overconfident": false
+    }
+  },
+  "decision_eval": {
+    "joblib_exists": true,
+    "onnx_exists": true,
+    "declared_onnx_outputs": [
+      [
+        "variable",
+        [
+          null,
+          2
+        ],
+        "tensor(float)"
+      ]
+    ],
+    "actual_onnx_output_shape": [
+      3,
+      2
+    ],
+    "onnx_shape_bug_detected": false,
+    "max_abs_diff_sklearn_onnx": 2.2260696937337343e-05,
+    "policy_normal_test": {
+      "target": 501.792124420161,
+      "dose_ml": 0.0
+    },
+    "policy_extreme_test": {
+      "target": 1071.7504735164066,
+      "dose_ml": 0.0
+    }
+  },
+  "integration": {
+    "integration_issues": [
+      {
+        "component": "Vision -> Diagnosis Contract",
+        "severity": "CRITICAL ARCHITECTURAL GAP",
+        "description": "Diagnosis knowledge_base.toml and nutrient_engine.py expect 'p_mg' (Magnesium deficiency likelihood from vision model), but vision.onnx only classifies 10 PlantVillage classes (9 diseases + 1 healthy). No magnesium deficiency class exists in vision model."
+      },
+      {
+        "component": "Vision/Canopy -> Decision Contract",
+        "severity": "DATA FORMAT MISMATCH",
+        "description": "vision/canopy.py produces ratio metrics ('canopy_ratio', 'green_ratio', 'yellow_share' in [0, 1]), but decision/sim_data.py and decision/data_loader.py require absolute canopy surface area in cm\u00b2 ('canopy_cm2', 'canopy_growth'). No scaling or calibration function exists to convert camera pixel ratios into cm\u00b2."
+      },
+      {
+        "component": "Decision ONNX Export",
+        "severity": "ONNX PROTOBUF METADATA MISMATCH",
+        "description": "decision_rf.onnx declares output tensor shape as [-1, 1], but produces [-1, 2] for 2 targets (TDS drop, pH drift), triggering execution frame shape warnings and potential strict runtime allocation crashes."
+      }
+    ]
+  }
+}

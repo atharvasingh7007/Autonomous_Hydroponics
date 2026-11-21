@@ -1,0 +1,74 @@
+{
+  "data": "SYNTHETIC DATA: pipeline demo, not real plant results",
+  "is_synthetic": true,
+  "rows": 4000,
+  "cycles": 40,
+  "cv": "5-fold GroupKFold by grow cycle",
+  "metrics": {
+    "rule_engine (baseline.toml)": {
+      "tds_drop_24h": {
+        "MAE": 11.8819,
+        "R2": 0.7627
+      },
+      "ph_drift_24h": {
+        "MAE": 0.0201,
+        "R2": 0.6061
+      }
+    },
+    "stage_mean (baseline)": {
+      "tds_drop_24h": {
+        "MAE": 12.644,
+        "R2": 0.7455
+      },
+      "ph_drift_24h": {
+        "MAE": 0.0203,
+        "R2": 0.5969
+      }
+    },
+    "linear regression": {
+      "tds_drop_24h": {
+        "MAE": 5.9445,
+        "R2": 0.947
+      },
+      "ph_drift_24h": {
+        "MAE": 0.016,
+        "R2": 0.7498
+      }
+    },
+    "random forest": {
+      "tds_drop_24h": {
+        "MAE": 4.6445,
+        "R2": 0.9646
+      },
+      "ph_drift_24h": {
+        "MAE": 0.0161,
+        "R2": 0.7477
+      }
+    }
+  },
+  "honest_assessment": "HONEST ASSESSMENT: On synthetic data, the random forest clearly beats the stage-mean baseline and rule engine for TDS uptake prediction (lower MAE, higher R2), but is roughly equivalent to linear regression for pH drift prediction. Real tower sensor data is required to confirm whether non-linear tree models provide a genuine operational advantage over simpler linear regression.",
+  "onnx_max_abs_diff_vs_sklearn": 2.3830166099969574e-05,
+  "policy_demo": [
+    {
+      "stage": "seedling",
+      "tds_now": 520,
+      "pred_drop_ppm": 3.1,
+      "target_ppm": 502,
+      "dose_ml_each_25L": 0.0
+    },
+    {
+      "stage": "flowering_fruiting",
+      "tds_now": 1000,
+      "pred_drop_ppm": 71.9,
+      "target_ppm": 1036,
+      "dose_ml_each_25L": 8.9
+    },
+    {
+      "stage": "seedling",
+      "tds_now": 482,
+      "pred_drop_ppm": 6.6,
+      "target_ppm": 503,
+      "dose_ml_each_25L": 5.2
+    }
+  ]
+}

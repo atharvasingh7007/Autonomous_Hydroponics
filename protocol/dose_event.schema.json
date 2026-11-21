@@ -1,0 +1,59 @@
+{
+  "properties": {
+    "device_id": {
+      "description": "Hardware device identifier",
+      "title": "Device Id",
+      "type": "string"
+    },
+    "command_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Associated command ID if applicable",
+      "title": "Command Id"
+    },
+    "timestamp": {
+      "description": "UTC ISO timestamp of dosing event",
+      "title": "Timestamp",
+      "type": "string"
+    },
+    "pump": {
+      "description": "Actuated pump name (e.g. 'pump_A', 'pump_B', 'ph_down')",
+      "title": "Pump",
+      "type": "string"
+    },
+    "volume_ml": {
+      "description": "Actual volume dispensed in ml",
+      "minimum": 0.0,
+      "title": "Volume Ml",
+      "type": "number"
+    },
+    "duration_ms": {
+      "description": "Actuation duration in ms",
+      "minimum": 0,
+      "title": "Duration Ms",
+      "type": "integer"
+    },
+    "status": {
+      "default": "SUCCESS",
+      "description": "Execution status",
+      "title": "Status",
+      "type": "string"
+    }
+  },
+  "required": [
+    "device_id",
+    "timestamp",
+    "pump",
+    "volume_ml",
+    "duration_ms"
+  ],
+  "title": "DoseEventPayload",
+  "type": "object"
+}

@@ -1,0 +1,43 @@
+# baseline.toml — Stage targets and safety bounds
+# Source: spec section 5 and section 11.
+# Values marked (draft) are starting points from the GreenLoop guide.
+# Values marked (TBD) MUST be measured and confirmed by the human before use in production.
+# DO NOT EDIT without updating docs/CHANGELOG.md.
+
+[safety]
+tds_ceiling_ppm        = 2500     # spec §11 — never exceed without human approval
+ph_min                 = 5.5      # spec §11 — pH window lower bound
+ph_max                 = 6.5      # spec §11 — pH window upper bound
+ph_deadband            = 0.2      # spec §11 — deadband ±0.2 around pH target
+max_step_ppm           = 100      # spec §11 — max TDS change per dose step (draft)
+max_ai_adjust_ppm      = 300      # policy.py MAX_ADJUST — AI authority band around baseline
+
+# stock_tds_per_ml must be measured with the REAL meter before production use.
+# The guide says ~101 ppm per ml per litre. Record the measured value here.
+stock_tds_per_ml       = 101      # (draft) from GreenLoop guide — measure and update!
+
+[stages.seedling]
+# Weeks 0–3 after transplant
+added_tds_target_ppm   = 500      # (draft)
+ph_target              = 6.0      # (draft)
+day_min                = 0
+day_max                = 20       # inclusive; upper bound is also checked by vision model
+
+[stages.vegetative]
+# Week 3 to first flowers
+added_tds_target_ppm   = 750      # (draft) mid-range of 500–1000
+ph_target              = 6.0      # (draft)
+day_min                = 21
+day_max                = 49
+
+[stages.flowering_fruiting]
+# First flowers to harvest
+added_tds_target_ppm   = 1000     # (draft) — ceiling 2500 enforced separately
+ph_target              = 6.0      # (draft)
+day_min                = 50
+day_max                = 999      # effectively unbounded
+
+# TBD values (do not guess, measure):
+# - reservoir_volume_l: working volume at each refill (3–4 L per plant × plant count TBD)
+# - measured stock_tds_per_ml from the real meter
+# - stage day boundaries are overridden by vision model output + human override

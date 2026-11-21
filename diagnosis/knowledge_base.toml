@@ -1,0 +1,188 @@
+# DRAFT knowledge base for tomato nutrient diagnosis.
+# EVERY number here is an (assumption) built from general agronomy descriptions of deficiency symptoms.
+# It must be reviewed by someone with plant knowledge and tuned against real logged cases.
+
+[meta]
+status = "DRAFT (assumption)"
+temperature = 1.5               # softens probabilities so the engine is not overconfident
+max_displayed_probability = 0.90
+mg_training_prior = 0.25        # share of Mg-deficiency images in the Mg model's training data (744 of 2995)
+healthy_training_prior = 0.13   # share of healthy images in that data (380 of 2995)
+disease_block_confidence = 0.60 # above this the case is treated as disease first
+healthy_area_free = 0.05        # affected leaf area up to this share is compatible with healthy
+healthy_area_span = 0.25        # beyond that, healthy likelihood falls to the floor over this span
+healthy_area_floor = 0.10
+
+[priors]   # before evidence, for a leaf someone is worried about
+healthy = 0.22
+N = 0.14
+P = 0.10
+K = 0.12
+Mg = 0.10
+Ca = 0.08
+Fe = 0.07
+other_stress = 0.10     # pH, strength, root-zone temperature or oxygen problems
+other_nutrient = 0.07   # S, Mn, Zn, B, Cu and others not modelled separately
+
+# P(symptom present | hypothesis)
+[symptom.uniform_yellow]
+healthy = 0.02
+N = 0.90
+P = 0.08
+K = 0.15
+Mg = 0.15
+Ca = 0.12
+Fe = 0.18
+other_stress = 0.35
+other_nutrient = 0.35
+
+[symptom.interveinal]      # yellow between green veins
+healthy = 0.02
+N = 0.04
+P = 0.04
+K = 0.18
+Mg = 0.94
+Ca = 0.10
+Fe = 0.94
+other_stress = 0.30
+other_nutrient = 0.60
+
+[symptom.marginal_scorch]  # yellow or brown leaf edges
+healthy = 0.02
+N = 0.12
+P = 0.20
+K = 0.92
+Mg = 0.20
+Ca = 0.50
+Fe = 0.04
+other_stress = 0.35
+other_nutrient = 0.25
+
+[symptom.purple]           # purple or reddish tint (anthocyanin accumulation)
+healthy = 0.02
+N = 0.05
+P = 0.94
+K = 0.04
+Mg = 0.05
+Ca = 0.03
+Fe = 0.02
+other_stress = 0.18
+other_nutrient = 0.18
+
+# P(which leaves are affected | hypothesis)
+[position.old]
+healthy = 0.33
+N = 0.85
+P = 0.80
+K = 0.85
+Mg = 0.85
+Ca = 0.05
+Fe = 0.03
+other_stress = 0.33
+other_nutrient = 0.25
+
+[position.new]
+healthy = 0.33
+N = 0.05
+P = 0.08
+K = 0.05
+Mg = 0.05
+Ca = 0.90
+Fe = 0.94
+other_stress = 0.33
+other_nutrient = 0.65
+
+[position.all]
+healthy = 0.34
+N = 0.10
+P = 0.12
+K = 0.10
+Mg = 0.10
+Ca = 0.05
+Fe = 0.03
+other_stress = 0.34
+other_nutrient = 0.10
+
+# Sensor rules: multiply a hypothesis score by the factor when all conditions hold.
+[[sensor_rule]]
+name = "ph_low"
+conditions = [["ph", "<", 5.5]]
+factors = { Mg = 1.8, Ca = 1.5, K = 1.3, P = 1.4, other_stress = 1.5 }
+
+[[sensor_rule]]
+name = "ph_high"
+conditions = [["ph", ">", 6.5]]
+factors = { Fe = 2.0, P = 1.6, Ca = 1.2, other_nutrient = 1.3, other_stress = 1.5 }
+
+[[sensor_rule]]
+name = "ph_in_window"
+conditions = [["ph", ">=", 5.5], ["ph", "<=", 6.5]]
+factors = { other_stress = 0.6 }
+
+[[sensor_rule]]
+name = "strength_low"
+conditions = [["tds_gap_pct", ">", 20]]
+factors = { N = 1.8, K = 1.5, P = 1.5, Mg = 1.4, Ca = 1.3, healthy = 0.7 }
+
+[[sensor_rule]]
+name = "strength_high"
+conditions = [["tds_over_pct", ">", 40]]
+factors = { other_stress = 1.8, Ca = 1.3, N = 0.5, K = 0.6 }
+
+[[sensor_rule]]
+name = "water_hot"
+conditions = [["water_c", ">", 27]]
+factors = { other_stress = 1.6, N = 1.2 }
+
+[[sensor_rule]]
+name = "water_cold"
+conditions = [["water_c", "<", 18]]
+factors = { P = 2.0, other_stress = 1.3 }
+
+[[sensor_rule]]
+name = "humid"
+conditions = [["rh", ">", 80]]
+factors = { Ca = 1.5 }
+
+[plan]
+act_probability = 0.35
+step_cap_ppm = 100
+tds_ceiling_ppm = 2500
+stock_tds_per_ml = 101.0        # guide value, replace with the measured value
+ph_low = 5.5
+ph_high = 6.5
+water_hot_c = 28
+dilute_over_pct = 40
+severity_mild_max = 0.10        # affected leaf area fraction (assumption)
+severity_moderate_max = 0.30
+bump_mild_ppm = 50
+bump_moderate_ppm = 100
+bump_severe_ppm = 150
+chem_check_hours = 48           # check solution chemistry and symptom spread
+plant_check_hours = 120         # check new growth
+max_escalations = 2
+improve_delta = 0.03            # affected area drop that counts as improving
+worsen_delta = 0.05             # affected area rise that counts as worsening
+tds_tolerance_pct = 10
+
+[stage_bands]   # target and limits for the measured TDS in ppm (assumption)
+[stage_bands.seedling]
+low = 400
+target = 500
+high = 700
+[stage_bands.vegetative]
+low = 500
+target = 750
+high = 1000
+[stage_bands.flowering_fruiting]
+low = 800
+target = 1000
+high = 1300
+
+[supplement_note]   # cannot be dosed selectively with GreenLoop A and B
+N = "Nitrogen deficiency: if solution TDS is below target, raise base nutrient strength (Stock A and B). Ensure adequate root aeration and verify that water is not cold (< 15°C) or overwatered, which inhibits root nitrate uptake."
+P = "Phosphorus deficiency: check water temperature first (keep above 19°C/66°F; cold roots lock out P) and maintain pH at 5.8–6.2 (high pH precipitates calcium phosphate). If solution TDS is low, dose a balanced bloom / phosphate booster (e.g. Monopotassium Phosphate MKP / KH2PO4) per manufacturer instructions."
+K = "Potassium deficiency: verify root aeration and check for excess Calcium or Magnesium that competes with K uptake (Mulder's chart cation antagonism). If solution TDS is low, raise base nutrient strength or dose a Potassium supplement (e.g. Potassium Sulfate K2SO4 or Potassium Silicate) per manufacturer instructions."
+Mg = "Magnesium deficiency: check for interveinal yellowing with green veins on older leaves. Verify pH is between 5.8–6.2 (low pH < 5.5 impairs Mg uptake). Supplement with a labeled Magnesium supplement (e.g. Magnesium Sulfate / Epsom salt, 1–2 g/L) per manufacturer instructions."
+Ca = "Calcium deficiency: inspect apical growing tips for hooked/cupped distortion and tip burn. Calcium requires active transpiration (xylem flow); lower high humidity (keep RH < 75%) and increase airflow. Verify pH is 5.8–6.2. Supplement with Calcium Nitrate / Cal-Mag per manufacturer instructions."
+Fe = "Iron deficiency: inspect newest apical leaves for sharp high-contrast interveinal chlorosis (fine green veins against bleached yellow blade). Iron lockout is almost always caused by high pH (> 6.5) or waterlogged roots. Correct pH down to 5.8–6.0 first; if needed, dose chelated iron (Fe-EDDHA for pH > 6.5, or Fe-DTPA/EDTA for pH 5.5–6.5) per manufacturer instructions."

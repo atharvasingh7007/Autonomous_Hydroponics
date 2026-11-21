@@ -1,0 +1,42 @@
+{
+  "experiment": "exp3_unified12",
+  "test_samples": 600,
+  "corruptions": {
+    "clean": {
+      "accuracy": 0.9783333333333334,
+      "macro_f1": 0.9650406453731685,
+      "accuracy_drop_pct": 0.0,
+      "macro_f1_drop_pct": 0.0
+    },
+    "brightness_high_+30%": {
+      "accuracy": 0.9683333333333334,
+      "macro_f1": 0.9540349270603788,
+      "accuracy_drop_pct": 1.0221465076660996,
+      "macro_f1_drop_pct": 1.1404409094638557
+    },
+    "brightness_low_-30%": {
+      "accuracy": 0.97,
+      "macro_f1": 0.9518476686941738,
+      "accuracy_drop_pct": 0.851788756388424,
+      "macro_f1_drop_pct": 1.367090261145748
+    },
+    "gaussian_blur": {
+      "accuracy": 0.5483333333333333,
+      "macro_f1": 0.48024958335724244,
+      "accuracy_drop_pct": 43.95229982964225,
+      "macro_f1_drop_pct": 50.23529986433511
+    },
+    "jpeg_quality_30": {
+      "accuracy": 0.955,
+      "macro_f1": 0.9407137769094551,
+      "accuracy_drop_pct": 2.3850085178875733,
+      "macro_f1_drop_pct": 2.52081283626209
+    },
+    "field_crop_70%": {
+      "accuracy": 0.9433333333333334,
+      "macro_f1": 0.9333417077872145,
+      "accuracy_drop_pct": 3.5775127768313486,
+      "macro_f1_drop_pct": 3.2847256473530635
+    }
+  }
+}

@@ -1,0 +1,110 @@
+[
+  {
+    "image_index": 1,
+    "filename": "cam_01_Tomato_Bacterial_spot.png",
+    "path": "results\\vision\\gradcam\\cam_01_Tomato_Bacterial_spot.png",
+    "true_class": "Tomato___Bacterial_spot",
+    "pred_class": "Tomato___Late_blight",
+    "confidence": 0.7078428268432617,
+    "is_correct": false
+  },
+  {
+    "image_index": 2,
+    "filename": "cam_02_Tomato_Early_blight.png",
+    "path": "results\\vision\\gradcam\\cam_02_Tomato_Early_blight.png",
+    "true_class": "Tomato___Early_blight",
+    "pred_class": "Tomato___Early_blight",
+    "confidence": 0.8001826405525208,
+    "is_correct": true
+  },
+  {
+    "image_index": 3,
+    "filename": "cam_03_Tomato_Late_blight.png",
+    "path": "results\\vision\\gradcam\\cam_03_Tomato_Late_blight.png",
+    "true_class": "Tomato___Late_blight",
+    "pred_class": "Tomato___Late_blight",
+    "confidence": 0.7346969842910767,
+    "is_correct": true
+  },
+  {
+    "image_index": 4,
+    "filename": "cam_04_Tomato_Leaf_Mold.png",
+    "path": "results\\vision\\gradcam\\cam_04_Tomato_Leaf_Mold.png",
+    "true_class": "Tomato___Leaf_Mold",
+    "pred_class": "Tomato___Leaf_Mold",
+    "confidence": 0.88676518201828,
+    "is_correct": true
+  },
+  {
+    "image_index": 5,
+    "filename": "cam_05_Tomato_Septoria_leaf_spot.png",
+    "path": "results\\vision\\gradcam\\cam_05_Tomato_Septoria_leaf_spot.png",
+    "true_class": "Tomato___Septoria_leaf_spot",
+    "pred_class": "Tomato___Septoria_leaf_spot",
+    "confidence": 0.9034008383750916,
+    "is_correct": true
+  },
+  {
+    "image_index": 6,
+    "filename": "cam_06_Tomato_Spider_mites_Two-spotted_spider_mite.png",
+    "path": "results\\vision\\gradcam\\cam_06_Tomato_Spider_mites_Two-spotted_spider_mite.png",
+    "true_class": "Tomato___Spider_mites Two-spotted_spider_mite",
+    "pred_class": "Tomato___Spider_mites Two-spotted_spider_mite",
+    "confidence": 0.649545431137085,
+    "is_correct": true
+  },
+  {
+    "image_index": 7,
+    "filename": "cam_07_Tomato_Target_Spot.png",
+    "path": "results\\vision\\gradcam\\cam_07_Tomato_Target_Spot.png",
+    "true_class": "Tomato___Target_Spot",
+    "pred_class": "Tomato___healthy",
+    "confidence": 0.4790590703487396,
+    "is_correct": false
+  },
+  {
+    "image_index": 8,
+    "filename": "cam_08_Tomato_Tomato_Yellow_Leaf_Curl_Virus.png",
+    "path": "results\\vision\\gradcam\\cam_08_Tomato_Tomato_Yellow_Leaf_Curl_Virus.png",
+    "true_class": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+    "pred_class": "Tomato___Late_blight",
+    "confidence": 0.5012890696525574,
+    "is_correct": false
+  },
+  {
+    "image_index": 9,
+    "filename": "cam_09_Tomato_healthy.png",
+    "path": "results\\vision\\gradcam\\cam_09_Tomato_healthy.png",
+    "true_class": "Tomato___healthy",
+    "pred_class": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+    "confidence": 0.6706774830818176,
+    "is_correct": false
+  },
+  {
+    "image_index": 10,
+    "filename": "cam_10_Tomato_Bacterial_spot.png",
+    "path": "results\\vision\\gradcam\\cam_10_Tomato_Bacterial_spot.png",
+    "true_class": "Tomato___Bacterial_spot",
+    "pred_class": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+    "confidence": 0.30569207668304443,
+    "is_correct": false
+  },
+  {
+    "image_index": 11,
+    "filename": "cam_11_Tomato_Early_blight.png",
+    "path": "results\\vision\\gradcam\\cam_11_Tomato_Early_blight.png",
+    "true_class": "Tomato___Early_blight",
+    "pred_class": "Tomato___Early_blight",
+    "confidence": 0.9000563621520996,
+    "is_correct": true
+  },
+  {
+    "image_index": 12,
+    "filename": "cam_12_Tomato_Late_blight.png",
+    "path": "results\\vision\\gradcam\\cam_12_Tomato_Late_blight.png",
+    "true_class": "Tomato___Late_blight",
+    "pred_class": "Tomato___Late_blight",
+    "confidence": 0.8573205471038818,
+    "is_correct": true
+  }
+]

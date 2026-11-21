@@ -1,0 +1,84 @@
+{
+  "seed": 42,
+  "train_ratio": 0.7,
+  "val_ratio": 0.15,
+  "test_ratio": 0.15,
+  "class_counts": {
+    "Bacterial_spot": {
+      "plantvillage": 2127,
+      "mendeley": 69,
+      "total": 2196
+    },
+    "Early_blight": {
+      "plantvillage": 1000,
+      "mendeley": 0,
+      "total": 1000
+    },
+    "Late_blight": {
+      "plantvillage": 1909,
+      "mendeley": 112,
+      "total": 2021
+    },
+    "Leaf_Miner": {
+      "plantvillage": 0,
+      "mendeley": 378,
+      "total": 378
+    },
+    "Leaf_Mold": {
+      "plantvillage": 952,
+      "mendeley": 0,
+      "total": 952
+    },
+    "Magnesium_Deficiency": {
+      "plantvillage": 0,
+      "mendeley": 739,
+      "total": 739
+    },
+    "Mosaic_virus": {
+      "plantvillage": 373,
+      "mendeley": 0,
+      "total": 373
+    },
+    "Septoria_leaf_spot": {
+      "plantvillage": 1771,
+      "mendeley": 0,
+      "total": 1771
+    },
+    "Spider_mites": {
+      "plantvillage": 1676,
+      "mendeley": 0,
+      "total": 1676
+    },
+    "Target_Spot": {
+      "plantvillage": 1404,
+      "mendeley": 0,
+      "total": 1404
+    },
+    "Yellow_Leaf_Curl_Virus": {
+      "plantvillage": 5357,
+      "mendeley": 234,
+      "total": 5591
+    },
+    "healthy": {
+      "plantvillage": 1591,
+      "mendeley": 74,
+      "total": 1665
+    }
+  },
+  "corrupt_files": {
+    "plantvillage": [],
+    "mendeley": []
+  },
+  "exact_duplicates_count": 14,
+  "leakage_risk_analysis": "LEAKAGE RISK DISCLOSURE: PlantVillage and Mendeley datasets contain multiple photographs taken of the identical physical leaf or plant under fixed studio conditions. Because neither dataset provides individual plant IDs or timestamps, standard stratified splitting by image cannot prevent frames of the same physical plant from being present in both train and validation splits. While SHA-256 deduplication guarantees identical image files never cross splits, the resulting validation and test metrics represent an upper bound rather than true field generalization.",
+  "mendeley7_counts": {
+    "train": 1124,
+    "val": 241,
+    "test": 241
+  },
+  "unified12_counts": {
+    "train": 13836,
+    "val": 2967,
+    "test": 2963
+  }
+}

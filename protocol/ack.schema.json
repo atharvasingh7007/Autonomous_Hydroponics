@@ -1,0 +1,45 @@
+{
+  "properties": {
+    "command_id": {
+      "description": "Command identifier acknowledged",
+      "title": "Command Id",
+      "type": "string"
+    },
+    "device_id": {
+      "description": "Hardware device identifier",
+      "title": "Device Id",
+      "type": "string"
+    },
+    "status": {
+      "default": "OK",
+      "description": "'OK' or 'ERROR'",
+      "title": "Status",
+      "type": "string"
+    },
+    "duration_ms": {
+      "default": 0,
+      "description": "Actual execution duration in milliseconds",
+      "title": "Duration Ms",
+      "type": "integer"
+    },
+    "error_message": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Error reason if execution failed",
+      "title": "Error Message"
+    }
+  },
+  "required": [
+    "command_id",
+    "device_id"
+  ],
+  "title": "AckPayload",
+  "type": "object"
+}

@@ -1,0 +1,343 @@
+{
+  "experiment_name": "exp1_mendeley7",
+  "classes": [
+    "Bacterial_spot",
+    "Late_blight",
+    "Leaf_Miner",
+    "Magnesium_Deficiency",
+    "Yellow_Leaf_Curl_Virus",
+    "healthy"
+  ],
+  "num_classes": 6,
+  "validation": {
+    "accuracy": 0.8653,
+    "macro_f1": 0.8194,
+    "report": {
+      "Bacterial_spot": {
+        "precision": 0.4838709677419355,
+        "recall": 0.7894736842105263,
+        "f1-score": 0.6,
+        "support": 19.0
+      },
+      "Late_blight": {
+        "precision": 0.8787878787878788,
+        "recall": 0.8787878787878788,
+        "f1-score": 0.8787878787878788,
+        "support": 33.0
+      },
+      "Leaf_Miner": {
+        "precision": 0.8979591836734694,
+        "recall": 0.822429906542056,
+        "f1-score": 0.8585365853658536,
+        "support": 107.0
+      },
+      "Magnesium_Deficiency": {
+        "precision": 0.915,
+        "recall": 0.8798076923076923,
+        "f1-score": 0.8970588235294118,
+        "support": 208.0
+      },
+      "Yellow_Leaf_Curl_Virus": {
+        "precision": 0.9206349206349206,
+        "recall": 0.8923076923076924,
+        "f1-score": 0.90625,
+        "support": 65.0
+      },
+      "healthy": {
+        "precision": 0.6785714285714286,
+        "recall": 0.9047619047619048,
+        "f1-score": 0.7755102040816326,
+        "support": 21.0
+      },
+      "accuracy": 0.8653421633554084,
+      "macro avg": {
+        "precision": 0.7958040632349389,
+        "recall": 0.8612614598196252,
+        "f1-score": 0.8193572486274627,
+        "support": 453.0
+      },
+      "weighted avg": {
+        "precision": 0.8801025405771032,
+        "recall": 0.8653421633554084,
+        "f1-score": 0.8698534530109896,
+        "support": 453.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        15,
+        0,
+        0,
+        1,
+        1,
+        2
+      ],
+      [
+        0,
+        29,
+        3,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        88,
+        14,
+        2,
+        2
+      ],
+      [
+        12,
+        1,
+        6,
+        183,
+        1,
+        5
+      ],
+      [
+        2,
+        2,
+        1,
+        2,
+        58,
+        0
+      ],
+      [
+        2,
+        0,
+        0,
+        0,
+        0,
+        19
+      ]
+    ],
+    "per_source": {
+      "mendeley": {
+        "n_samples": 453,
+        "accuracy": 0.8653,
+        "macro_f1": 0.8194,
+        "report": {
+          "Bacterial_spot": {
+            "precision": 0.4838709677419355,
+            "recall": 0.7894736842105263,
+            "f1-score": 0.6,
+            "support": 19.0
+          },
+          "Late_blight": {
+            "precision": 0.8787878787878788,
+            "recall": 0.8787878787878788,
+            "f1-score": 0.8787878787878788,
+            "support": 33.0
+          },
+          "Leaf_Miner": {
+            "precision": 0.8979591836734694,
+            "recall": 0.822429906542056,
+            "f1-score": 0.8585365853658536,
+            "support": 107.0
+          },
+          "Magnesium_Deficiency": {
+            "precision": 0.915,
+            "recall": 0.8798076923076923,
+            "f1-score": 0.8970588235294118,
+            "support": 208.0
+          },
+          "Yellow_Leaf_Curl_Virus": {
+            "precision": 0.9206349206349206,
+            "recall": 0.8923076923076924,
+            "f1-score": 0.90625,
+            "support": 65.0
+          },
+          "healthy": {
+            "precision": 0.6785714285714286,
+            "recall": 0.9047619047619048,
+            "f1-score": 0.7755102040816326,
+            "support": 21.0
+          },
+          "accuracy": 0.8653421633554084,
+          "macro avg": {
+            "precision": 0.7958040632349389,
+            "recall": 0.8612614598196252,
+            "f1-score": 0.8193572486274627,
+            "support": 453.0
+          },
+          "weighted avg": {
+            "precision": 0.8801025405771032,
+            "recall": 0.8653421633554084,
+            "f1-score": 0.8698534530109896,
+            "support": 453.0
+          }
+        }
+      }
+    },
+    "n_samples": 453
+  },
+  "test": {
+    "accuracy": 0.862,
+    "macro_f1": 0.7968,
+    "report": {
+      "Bacterial_spot": {
+        "precision": 0.3870967741935484,
+        "recall": 0.6666666666666666,
+        "f1-score": 0.4897959183673469,
+        "support": 18.0
+      },
+      "Late_blight": {
+        "precision": 0.8529411764705882,
+        "recall": 0.8787878787878788,
+        "f1-score": 0.8656716417910447,
+        "support": 33.0
+      },
+      "Leaf_Miner": {
+        "precision": 0.865979381443299,
+        "recall": 0.8316831683168316,
+        "f1-score": 0.8484848484848485,
+        "support": 101.0
+      },
+      "Magnesium_Deficiency": {
+        "precision": 0.9353233830845771,
+        "recall": 0.8952380952380953,
+        "f1-score": 0.9148418491484185,
+        "support": 210.0
+      },
+      "Yellow_Leaf_Curl_Virus": {
+        "precision": 0.9122807017543859,
+        "recall": 0.8524590163934426,
+        "f1-score": 0.8813559322033898,
+        "support": 61.0
+      },
+      "healthy": {
+        "precision": 0.7272727272727273,
+        "recall": 0.8421052631578947,
+        "f1-score": 0.7804878048780488,
+        "support": 19.0
+      },
+      "accuracy": 0.8619909502262444,
+      "macro avg": {
+        "precision": 0.780149024036521,
+        "recall": 0.8278233480934682,
+        "f1-score": 0.7967729991455162,
+        "support": 442.0
+      },
+      "weighted avg": {
+        "precision": 0.8788776772799706,
+        "recall": 0.8619909502262444,
+        "f1-score": 0.8683014228166155,
+        "support": 442.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        12,
+        0,
+        2,
+        0,
+        1,
+        3
+      ],
+      [
+        0,
+        29,
+        2,
+        1,
+        1,
+        0
+      ],
+      [
+        2,
+        0,
+        84,
+        11,
+        3,
+        1
+      ],
+      [
+        10,
+        4,
+        6,
+        188,
+        0,
+        2
+      ],
+      [
+        5,
+        1,
+        2,
+        1,
+        52,
+        0
+      ],
+      [
+        2,
+        0,
+        1,
+        0,
+        0,
+        16
+      ]
+    ],
+    "per_source": {
+      "mendeley": {
+        "n_samples": 442,
+        "accuracy": 0.862,
+        "macro_f1": 0.7968,
+        "report": {
+          "Bacterial_spot": {
+            "precision": 0.3870967741935484,
+            "recall": 0.6666666666666666,
+            "f1-score": 0.4897959183673469,
+            "support": 18.0
+          },
+          "Late_blight": {
+            "precision": 0.8529411764705882,
+            "recall": 0.8787878787878788,
+            "f1-score": 0.8656716417910447,
+            "support": 33.0
+          },
+          "Leaf_Miner": {
+            "precision": 0.865979381443299,
+            "recall": 0.8316831683168316,
+            "f1-score": 0.8484848484848485,
+            "support": 101.0
+          },
+          "Magnesium_Deficiency": {
+            "precision": 0.9353233830845771,
+            "recall": 0.8952380952380953,
+            "f1-score": 0.9148418491484185,
+            "support": 210.0
+          },
+          "Yellow_Leaf_Curl_Virus": {
+            "precision": 0.9122807017543859,
+            "recall": 0.8524590163934426,
+            "f1-score": 0.8813559322033898,
+            "support": 61.0
+          },
+          "healthy": {
+            "precision": 0.7272727272727273,
+            "recall": 0.8421052631578947,
+            "f1-score": 0.7804878048780488,
+            "support": 19.0
+          },
+          "accuracy": 0.8619909502262444,
+          "macro avg": {
+            "precision": 0.780149024036521,
+            "recall": 0.8278233480934682,
+            "f1-score": 0.7967729991455162,
+            "support": 442.0
+          },
+          "weighted avg": {
+            "precision": 0.8788776772799706,
+            "recall": 0.8619909502262444,
+            "f1-score": 0.8683014228166155,
+            "support": 442.0
+          }
+        }
+      }
+    },
+    "n_samples": 442
+  },
+  "best_val_macro_f1": 0.8194,
+  "onnx_export": "No module named 'onnxscript'",
+  "training_distribution_file": "train_distribution.json"
+}

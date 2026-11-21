@@ -1,0 +1,26 @@
+# Hydroponics AI — pinned dependencies
+# Install: pip install -r requirements.txt
+
+# Core ML
+scikit-learn>=1.4,<2.0
+numpy>=1.24,<3.0
+pandas>=2.0,<4.0
+joblib>=1.3
+
+# Plotting
+matplotlib>=3.7,<3.10
+
+# ONNX export + runtime
+onnxruntime>=1.17,<2.0
+skl2onnx>=0.5,<1.0
+onnx>=1.16
+onnxscript>=0.1    # needed by torch>=2.1 dynamo exporter; also useful for inspection
+
+# Image processing (canopy.py and vision checks)
+Pillow>=10.0,<13.0
+
+# Vision model training (GPU recommended, use in Colab)
+# torch and torchvision are NOT pinned here because the right CUDA variant
+# must be chosen per machine. Install separately:
+#   pip install torch torchvision  (CPU)
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121  (CUDA 12.1)

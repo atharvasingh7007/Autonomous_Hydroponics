@@ -1,0 +1,60 @@
+{
+  "total_train_samples": 17960,
+  "n_classes": 12,
+  "raw_counts": {
+    "Bacterial_spot": 1984,
+    "Early_blight": 911,
+    "Late_blight": 1846,
+    "Leaf_Miner": 344,
+    "Leaf_Mold": 871,
+    "Magnesium_Deficiency": 675,
+    "Mosaic_virus": 339,
+    "Septoria_leaf_spot": 1602,
+    "Spider_mites": 1518,
+    "Target_Spot": 1276,
+    "Yellow_Leaf_Curl_Virus": 5071,
+    "healthy": 1523
+  },
+  "raw_priors": {
+    "Bacterial_spot": 0.110468,
+    "Early_blight": 0.050724,
+    "Late_blight": 0.102784,
+    "Leaf_Miner": 0.019154,
+    "Leaf_Mold": 0.048497,
+    "Magnesium_Deficiency": 0.037584,
+    "Mosaic_virus": 0.018875,
+    "Septoria_leaf_spot": 0.089198,
+    "Spider_mites": 0.084521,
+    "Target_Spot": 0.071047,
+    "Yellow_Leaf_Curl_Virus": 0.28235,
+    "healthy": 0.0848
+  },
+  "class_weights": {
+    "Bacterial_spot": 0.7544,
+    "Early_blight": 1.6429,
+    "Late_blight": 0.8108,
+    "Leaf_Miner": 4.3508,
+    "Leaf_Mold": 1.7183,
+    "Magnesium_Deficiency": 2.2173,
+    "Mosaic_virus": 4.4149,
+    "Septoria_leaf_spot": 0.9342,
+    "Spider_mites": 0.9859,
+    "Target_Spot": 1.1729,
+    "Yellow_Leaf_Curl_Virus": 0.2951,
+    "healthy": 0.9827
+  },
+  "effective_priors": {
+    "Bacterial_spot": 0.083333,
+    "Early_blight": 0.083333,
+    "Late_blight": 0.083333,
+    "Leaf_Miner": 0.083333,
+    "Leaf_Mold": 0.083333,
+    "Magnesium_Deficiency": 0.083333,
+    "Mosaic_virus": 0.083333,
+    "Septoria_leaf_spot": 0.083333,
+    "Spider_mites": 0.083333,
+    "Target_Spot": 0.083333,
+    "Yellow_Leaf_Curl_Virus": 0.083333,
+    "healthy": 0.083333
+  }
+}

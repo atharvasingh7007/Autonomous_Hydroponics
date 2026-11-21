@@ -1,0 +1,122 @@
+[
+  {
+    "id": "sample_01_bacterial_spot",
+    "class_name": "Bacterial_spot",
+    "title": "Bacterial Spot",
+    "path": "data/unified12/test/Bacterial_spot/mendeley_25cedacc_Bacteiral Spot_116.jpg",
+    "filename": "mendeley_25cedacc_Bacteiral Spot_116.jpg",
+    "default_stage": "flowering_fruiting",
+    "default_position": "all",
+    "description": "Verified test split sample representing Bacterial spot."
+  },
+  {
+    "id": "sample_02_early_blight",
+    "class_name": "Early_blight",
+    "title": "Early Blight",
+    "path": "data/unified12/test/Early_blight/pv_004cf022_image (828).JPG",
+    "filename": "pv_004cf022_image (828).JPG",
+    "default_stage": "flowering_fruiting",
+    "default_position": "old",
+    "description": "Verified test split sample representing Early blight."
+  },
+  {
+    "id": "sample_03_late_blight",
+    "class_name": "Late_blight",
+    "title": "Late Blight",
+    "path": "data/unified12/test/Late_blight/mendeley_0a8605a3_Late Blight_37.jpg",
+    "filename": "mendeley_0a8605a3_Late Blight_37.jpg",
+    "default_stage": "flowering_fruiting",
+    "default_position": "all",
+    "description": "Verified test split sample representing Late blight."
+  },
+  {
+    "id": "sample_04_leaf_miner",
+    "class_name": "Leaf_Miner",
+    "title": "Leaf Miner",
+    "path": "data/unified12/test/Leaf_Miner/mendeley_028d7448_Leaf Miner Flies_160.jpg",
+    "filename": "mendeley_028d7448_Leaf Miner Flies_160.jpg",
+    "default_stage": "vegetative",
+    "default_position": "new",
+    "description": "Verified test split sample representing Leaf Miner."
+  },
+  {
+    "id": "sample_05_leaf_mold",
+    "class_name": "Leaf_Mold",
+    "title": "Leaf Mold",
+    "path": "data/unified12/test/Leaf_Mold/pv_003f4701_image (332).JPG",
+    "filename": "pv_003f4701_image (332).JPG",
+    "default_stage": "vegetative",
+    "default_position": "all",
+    "description": "Verified test split sample representing Leaf Mold."
+  },
+  {
+    "id": "sample_06_magnesium_deficiency",
+    "class_name": "Magnesium_Deficiency",
+    "title": "Magnesium Deficiency",
+    "path": "data/unified12/test/Magnesium_Deficiency/mendeley_01ad1f89_Magnesium Deficiency_51.jpg",
+    "filename": "mendeley_01ad1f89_Magnesium Deficiency_51.jpg",
+    "default_stage": "vegetative",
+    "default_position": "old",
+    "description": "Verified test split sample representing Magnesium Deficiency."
+  },
+  {
+    "id": "sample_07_mosaic_virus",
+    "class_name": "Mosaic_virus",
+    "title": "Mosaic Virus",
+    "path": "data/unified12/test/Mosaic_virus/pv_036c70f7_image (332).JPG",
+    "filename": "pv_036c70f7_image (332).JPG",
+    "default_stage": "vegetative",
+    "default_position": "all",
+    "description": "Verified test split sample representing Mosaic virus."
+  },
+  {
+    "id": "sample_08_septoria_leaf_spot",
+    "class_name": "Septoria_leaf_spot",
+    "title": "Septoria Leaf Spot",
+    "path": "data/unified12/test/Septoria_leaf_spot/pv_00cc596f_image (1520).JPG",
+    "filename": "pv_00cc596f_image (1520).JPG",
+    "default_stage": "flowering_fruiting",
+    "default_position": "all",
+    "description": "Verified test split sample representing Septoria leaf spot."
+  },
+  {
+    "id": "sample_09_spider_mites",
+    "class_name": "Spider_mites",
+    "title": "Spider Mites",
+    "path": "data/unified12/test/Spider_mites/pv_0161218b_image (998).JPG",
+    "filename": "pv_0161218b_image (998).JPG",
+    "default_stage": "vegetative",
+    "default_position": "all",
+    "description": "Verified test split sample representing Spider mites."
+  },
+  {
+    "id": "sample_10_target_spot",
+    "class_name": "Target_Spot",
+    "title": "Target Spot",
+    "path": "data/unified12/test/Target_Spot/pv_0073161f_image (303).JPG",
+    "filename": "pv_0073161f_image (303).JPG",
+    "default_stage": "flowering_fruiting",
+    "default_position": "all",
+    "description": "Verified test split sample representing Target Spot."
+  },
+  {
+    "id": "sample_11_yellow_leaf_curl_virus",
+    "class_name": "Yellow_Leaf_Curl_Virus",
+    "title": "Yellow Leaf Curl Virus",
+    "path": "data/unified12/test/Yellow_Leaf_Curl_Virus/mendeley_02e89638_Curl_6.jpg",
+    "filename": "mendeley_02e89638_Curl_6.jpg",
+    "default_stage": "vegetative",
+    "default_position": "new",
+    "description": "Verified test split sample representing Yellow Leaf Curl Virus."
+  },
+  {
+    "id": "sample_12_healthy",
+    "class_name": "healthy",
+    "title": "Healthy",
+    "path": "data/unified12/test/healthy/mendeley_0cd9d51f_Healthy_167.jpg",
+    "filename": "mendeley_0cd9d51f_Healthy_167.jpg",
+    "default_stage": "vegetative",
+    "default_position": "all",
+    "description": "Verified test split sample representing healthy."
+  }
+]
