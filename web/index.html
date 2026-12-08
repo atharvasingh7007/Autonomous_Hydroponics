@@ -39,51 +39,94 @@
       <!-- ======================================================= -->
       <section id="tab-analyze" class="tab-pane active">
         <div class="analyze-grid">
-          <!-- Left Column: Input selection -->
+          <!-- Left Column: Dedicated Live Canopy Vision Stream -->
           <div class="card input-card">
             <div class="card-header">
-              <h2>1. Select Plant Leaf Image</h2>
-              <span class="badge badge-accent">Test Split Datasets Only</span>
-            </div>
-
-            <!-- 1-Click Sample Image Picker -->
-            <div class="section-block">
-              <label class="form-label">
-                <strong>1-Click Verified Evaluation Samples</strong>
-                <span class="hint-text">Select from test-split ground truth images (Exp 3 Unified-12)</span>
-              </label>
-              <div class="sample-carousel" id="samplesCarousel">
-                <div class="loading-spinner">Loading sample manifest...</div>
+              <div class="header-title-group">
+                <h2>1. Live Canopy Vision Stream</h2>
+                <span class="header-subtitle">Real-Time CSI Camera on Raspberry Pi Zero 2 W</span>
+              </div>
+              <div class="header-badges">
+                <span class="badge badge-live-pulse" id="liveBadge">
+                  <span class="pulse-dot"></span>LIVE CSI FEED
+                </span>
+                <span class="badge badge-accent" id="activeFrameSource">OV5647 CSI</span>
               </div>
             </div>
 
-            <!-- Custom Upload or Camera Dropzone -->
-            <div class="section-block">
-              <label class="form-label">
-                <strong>Or Upload Leaf Photo / Camera Capture</strong>
-              </label>
-              <div class="dropzone" id="dropZone">
-                <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp" style="display: none;">
-                <div class="dropzone-content" id="dropZonePrompt">
-                  <span class="drop-icon">📷</span>
-                  <p><strong>Click to browse</strong> or drag & drop a leaf image</p>
-                  <span class="file-hint">JPG, PNG, WebP up to 15MB</span>
-                </div>
-                <div class="preview-container" id="previewContainer" style="display: none;">
-                  <img id="previewImage" alt="Leaf Preview">
-                  <button type="button" class="btn btn-sm btn-danger preview-remove" id="btnRemoveImage">Remove</button>
+            <!-- Live Stream Theatre Viewport -->
+            <div class="live-stream-theatre">
+              <div class="stream-viewport-container">
+                <img id="liveStreamImg" class="live-stream-viewport" src="/api/live-stream" alt="Live Canopy Camera Stream" />
+                <div class="stream-hud-overlay">
+                  <div class="hud-top">
+                    <span class="hud-tag"><span class="hud-indicator green"></span>CANOPY ONLINE</span>
+                    <span class="hud-tag" id="hudStreamFps">20 FPS • Smooth Stream</span>
+                  </div>
+                  <div class="hud-bottom">
+                    <span class="hud-tag">800x600 • Zero-Lag MJPEG</span>
+                    <span class="hud-tag" id="liveClock">Live Feed</span>
+                  </div>
                 </div>
               </div>
-              <div class="camera-actions">
-                <button type="button" class="btn btn-secondary btn-sm" id="btnStartCamera">Use Live Webcam</button>
-                <button type="button" class="btn btn-secondary btn-sm" id="btnCaptureCamera" style="display: none;">Capture Photo</button>
-                <button type="button" class="btn btn-secondary btn-sm" id="btnFetchStream">Pull Device Frame</button>
+
+              <!-- Stream Quick Action Bar -->
+              <div class="stream-action-bar">
+                <button type="button" class="btn btn-primary btn-lg flex-1" id="btnDiagnoseLive">
+                  <span class="btn-icon">⚡</span>
+                  <span id="btnDiagnoseLiveText">Diagnose Live Frame Now</span>
+                  <span class="spinner" id="analyzeSpinnerLive" style="display: none;"></span>
+                </button>
+                <button type="button" class="btn btn-secondary" id="btnRefreshStream" title="Refresh Live Stream">
+                  <span class="btn-icon">🔄</span>
+                </button>
+                <button type="button" class="btn btn-outline" id="btnToggleManualUpload">
+                  <span id="toggleSamplesText">Samples / Upload ▾</span>
+                </button>
               </div>
-              <video id="cameraVideo" autoplay playsinline style="display: none; width: 100%; border-radius: 8px; margin-top: 8px;"></video>
+            </div>
+
+            <!-- Collapsible: 1-Click Samples and Upload Section -->
+            <div id="manualInputSection" class="collapsible-section" style="display: none;">
+              <!-- 1-Click Sample Image Picker -->
+              <div class="section-block">
+                <label class="form-label">
+                  <strong>1-Click Benchmark Disease Samples</strong>
+                  <span class="hint-text">Compare model against ground truth test split</span>
+                </label>
+                <div class="sample-carousel" id="samplesCarousel">
+                  <div class="loading-spinner">Loading sample manifest...</div>
+                </div>
+              </div>
+
+              <!-- Custom Upload or Camera Dropzone -->
+              <div class="section-block">
+                <label class="form-label">
+                  <strong>Or Upload Local Photo / Camera Capture</strong>
+                </label>
+                <div class="dropzone" id="dropZone">
+                  <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp" style="display: none;">
+                  <div class="dropzone-content" id="dropZonePrompt">
+                    <span class="drop-icon">📷</span>
+                    <p><strong>Click to browse</strong> or drag & drop a leaf image</p>
+                    <span class="file-hint">JPG, PNG, WebP up to 15MB</span>
+                  </div>
+                  <div class="preview-container" id="previewContainer" style="display: none;">
+                    <img id="previewImage" alt="Leaf Preview">
+                    <button type="button" class="btn btn-sm btn-danger preview-remove" id="btnRemoveImage">Remove</button>
+                  </div>
+                </div>
+                <div class="camera-actions" style="margin-top: 8px;">
+                  <button type="button" class="btn btn-secondary btn-sm" id="btnStartCamera">Use Live Webcam</button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="btnCaptureCamera" style="display: none;">Capture Photo</button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="btnFetchStream">Pull Device Frame</button>
+                </div>
+                <video id="cameraVideo" autoplay playsinline style="display: none; width: 100%; border-radius: 8px; margin-top: 8px;"></video>
+              </div>
             </div>
 
             <!-- Plant & Hardware Context Controls -->
-            <div class="section-block">
+            <div class="section-block mt-3">
               <h3>Plant & System Parameters</h3>
               <div class="form-row">
                 <div class="form-group">
@@ -113,7 +156,7 @@
               </div>
             </div>
 
-            <!-- Action Button -->
+            <!-- Action Button (Unified Primary Trigger) -->
             <div class="analyze-cta-box">
               <button type="button" class="btn btn-primary btn-lg w-100" id="btnRunAnalyze">
                 <span id="btnAnalyzeText">Run Multi-Modal Diagnosis</span>
@@ -216,6 +259,15 @@
         </div>
 
         <div id="resultsContent" style="display: none;">
+          <!-- Tomato-Only Guardrail Rejection Banner -->
+          <div class="alert alert-danger" id="guardrailAlert" style="display: none; border-left: 4px solid #ef4444; background: rgba(239, 68, 68, 0.12); margin-bottom: 14px;">
+            <div class="alert-content">
+              <strong id="guardrailAlertTitle">⛔ Tomato-Leaf Guardrail Blocked Analysis</strong>
+              <span id="guardrailAlertDetail">Input image does not appear to be a tomato leaf.</span>
+            </div>
+            <div class="alert-badges" id="guardrailBadges"></div>
+          </div>
+
           <!-- Top Quality Gate Banner -->
           <div class="alert" id="qualityAlert">
             <div class="alert-content">

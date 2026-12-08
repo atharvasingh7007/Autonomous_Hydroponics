@@ -16,7 +16,17 @@ class ImageQualitySchema(BaseModel):
     brightness: float = Field(..., description="Mean luminance (0-255)")
     contrast: float = Field(..., description="Luminance standard deviation")
     leaf_present_ratio: float = Field(..., description="Ratio of segmented leaf area (0.0 to 1.0)")
+    foliage_ratio: Optional[float] = Field(None, description="Ratio of green/yellow plant foliage (0.0 to 1.0)")
     warnings: List[str] = Field(default_factory=list, description="Quality warnings if any")
+
+
+class GuardrailReport(BaseModel):
+    passed: bool = Field(..., description="Whether input passed tomato-leaf-only verification")
+    is_plant: bool = Field(..., description="Whether plant foliage was detected")
+    is_tomato_leaf: bool = Field(..., description="Whether foliage matches tomato leaf distribution")
+    tomato_confidence: float = Field(0.0, description="Guardrail tomato-leaf confidence score (0.0 to 1.0)")
+    prototype_similarity: float = Field(0.0, description="Cosine similarity to tomato embedding prototypes")
+    reason: str = Field("", description="Human-readable pass/rejection explanation")
 
 
 class CandidateScore(BaseModel):
@@ -149,6 +159,7 @@ class LimitsReport(BaseModel):
 class ReportV1(BaseModel):
     version: str = Field("v1", description="Report schema version string")
     image_quality: ImageQualitySchema
+    guardrail: Optional[GuardrailReport] = None
     disease: DiseaseReport
     nutrient: NutrientReport
     environment: EnvironmentReport

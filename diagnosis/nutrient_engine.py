@@ -95,6 +95,8 @@ def diagnose(ev, kb=None):
         if s not in kb["symptom"]:
             continue
         raw_x = _clip(x)
+        if raw_x < 0.03:
+            continue
         x_eff = min(0.98, raw_x * 2.5) if raw_x < 0.4 else min(0.98, 0.95 + (raw_x - 0.4) * 0.05)
         w = 0.5 if (s == "interveinal" and have_mg) else 1.0   # avoid double counting with the Mg model
         for h in HYP:
@@ -114,16 +116,16 @@ def diagnose(ev, kb=None):
     if have_mg:
         p = _clip(img["p_mg"], 0.01, 0.99)
         pi = kb["meta"]["mg_training_prior"]
-        lr = _clip((p / (1 - p)) / (pi / (1 - pi)), 0.2, 8.0)
+        lr = _clip((p / (1 - p)) / (pi / (1 - pi)), 0.15, 25.0)
         m_scorch = _clip(sym.get("marginal_scorch", 0.0))
-        if m_scorch > 0.25:
-            suppression = max(0.0, 1.0 - (m_scorch - 0.25) / 0.25)
+        if m_scorch > 0.45 and p < 0.80:
+            suppression = max(0.25, 1.0 - (m_scorch - 0.45) / 0.45)
             lr = max(1.0, 1.0 + (lr - 1.0) * suppression) if lr > 1.0 else lr
         add("Mg", "image:Mg model", math.log(lr))
     if img.get("p_healthy") is not None:
         p = _clip(img["p_healthy"], 0.01, 0.99)
         pi = kb["meta"]["healthy_training_prior"]
-        lr = _clip((p / (1 - p)) / (pi / (1 - pi)), 0.2, 8.0)
+        lr = _clip((p / (1 - p)) / (pi / (1 - pi)), 0.15, 20.0)
         add("healthy", "image:healthy", math.log(lr))
 
     fired = []

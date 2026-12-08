@@ -4,7 +4,7 @@
 
 [meta]
 status = "DRAFT (assumption)"
-temperature = 1.5               # softens probabilities so the engine is not overconfident
+temperature = 1.0               # calibrated Bayesian posterior without excessive flattening
 max_displayed_probability = 0.90
 mg_training_prior = 0.25        # share of Mg-deficiency images in the Mg model's training data (744 of 2995)
 healthy_training_prior = 0.13   # share of healthy images in that data (380 of 2995)
@@ -93,15 +93,15 @@ other_stress = 0.33
 other_nutrient = 0.65
 
 [position.all]
-healthy = 0.34
-N = 0.10
-P = 0.12
-K = 0.10
-Mg = 0.10
-Ca = 0.05
-Fe = 0.03
-other_stress = 0.34
-other_nutrient = 0.10
+healthy = 0.22
+N = 0.20
+P = 0.20
+K = 0.20
+Mg = 0.20
+Ca = 0.16
+Fe = 0.16
+other_stress = 0.18
+other_nutrient = 0.16
 
 # Sensor rules: multiply a hypothesis score by the factor when all conditions hold.
 [[sensor_rule]]

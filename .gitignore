@@ -36,6 +36,7 @@ image_test/
 *.sqlite
 *.sqlite3
 data/*.db
+data/latest_frame.jpg
 cases.db
 
 # Heavy PyTorch training checkpoints (inference ONNX models are tracked in results/)

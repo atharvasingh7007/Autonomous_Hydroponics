@@ -520,15 +520,91 @@ async def upload_camera_frame(
 
 
 @app.get("/api/stream")
-def get_camera_frame():
+async def get_camera_frame():
     """Serve the latest captured camera frame."""
+    # 1. Try pulling instantaneous fresh frame from Pi stream server
+    try:
+        import httpx
+        async with httpx.AsyncClient(timeout=1.5) as client:
+            r = await client.get("http://192.168.137.111:8080/frame.jpg")
+            if r.status_code == 200 and len(r.content) > 1000:
+                with open(LATEST_FRAME_PATH, "wb") as f:
+                    f.write(r.content)
+                return Response(content=r.content, media_type="image/jpeg")
+    except Exception:
+        pass
+
     if not LATEST_FRAME_PATH.exists():
-        # Fallback to first test split image
         samples = list((DATA_DIR / "unified12" / "test").glob("*/*.jpg"))
         if samples:
             return FileResponse(samples[0])
         raise HTTPException(status_code=404, detail="No camera frame captured yet.")
     return FileResponse(LATEST_FRAME_PATH, media_type="image/jpeg")
+
+
+@app.get("/api/live-stream")
+async def get_live_mjpeg_stream():
+    """Serve ultra-smooth 20 FPS MJPEG stream from Raspberry Pi camera."""
+    import asyncio
+
+    async def stream_proxy():
+        while True:
+            reader, writer = None, None
+            try:
+                reader, writer = await asyncio.wait_for(
+                    asyncio.open_connection("192.168.137.111", 8080),
+                    timeout=2.0
+                )
+                writer.write(b"GET /stream HTTP/1.1\r\nHost: 192.168.137.111\r\nConnection: close\r\n\r\n")
+                await writer.drain()
+
+                # Consume HTTP response headers until empty line
+                while True:
+                    line = await reader.readline()
+                    if line in (b"\r\n", b"\n", b""):
+                        break
+
+                # Stream continuous MJPEG stream directly
+                while not reader.at_eof():
+                    chunk = await reader.read(8192)
+                    if not chunk:
+                        break
+                    yield chunk
+
+            except Exception:
+                # Fallback to local cached frame if Pi stream drops temporarily
+                if LATEST_FRAME_PATH.exists():
+                    try:
+                        with open(LATEST_FRAME_PATH, "rb") as f:
+                            fb = f.read()
+                        yield (
+                            b"--FRAME\r\n"
+                            b"Content-Type: image/jpeg\r\n"
+                            b"Content-Length: " + str(len(fb)).encode() + b"\r\n\r\n"
+                            + fb
+                            + b"\r\n"
+                        )
+                    except Exception:
+                        pass
+                await asyncio.sleep(1.0)
+            finally:
+                if writer:
+                    try:
+                        writer.close()
+                        await writer.wait_closed()
+                    except Exception:
+                        pass
+
+    return StreamingResponse(
+        stream_proxy(),
+        media_type="multipart/x-mixed-replace; boundary=FRAME",
+        headers={
+            "Cache-Control": "no-cache, no-store, must-revalidate",
+            "Pragma": "no-cache",
+            "Expires": "0",
+            "Access-Control-Allow-Origin": "*",
+        }
+    )
 
 
 # ---------------------------------------------------------

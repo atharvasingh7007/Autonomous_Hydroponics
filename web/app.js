@@ -61,9 +61,32 @@ async function fetchLatestSensors() {
 
     if (s.tds !== undefined) {
       document.getElementById("valTds").innerHTML = `${s.tds.toFixed(1)} <small>ppm</small>`;
+      const stTds = document.getElementById("statusTds");
+      if (stTds) {
+        if (s.tds < 350) {
+          stTds.textContent = "Low / Dry";
+          stTds.className = "sensor-status badge badge-warning";
+        } else {
+          stTds.textContent = "Target OK";
+          stTds.className = "sensor-status badge badge-success";
+        }
+      }
     }
     if (s.ph !== undefined) {
       document.getElementById("valPh").textContent = s.ph.toFixed(2);
+      const stPh = document.getElementById("statusPh");
+      if (stPh) {
+        if (s.ph >= 9.5 || s.ph <= 3.2) {
+          stPh.textContent = "Probe Off / Railed";
+          stPh.className = "sensor-status badge badge-warning";
+        } else if (s.ph < 5.5 || s.ph > 6.5) {
+          stPh.textContent = "Out of Band";
+          stPh.className = "sensor-status badge badge-danger";
+        } else {
+          stPh.textContent = "Target OK";
+          stPh.className = "sensor-status badge badge-success";
+        }
+      }
     }
     if (s.water_c !== undefined) {
       document.getElementById("valWaterTemp").innerHTML = `${s.water_c.toFixed(1)} <small>°C</small>`;
@@ -382,23 +405,43 @@ function renderResults(rep) {
   document.getElementById("noResultsNotice").style.display = "none";
   document.getElementById("resultsContent").style.display = "block";
 
+  // 0. Guardrail Check (Tomato-Leaf-Only Verification)
+  const g = rep.guardrail;
+  const gAlert = document.getElementById("guardrailAlert");
+  const gRejected = Boolean(g && g.passed === false);
+  if (gAlert) {
+    if (gRejected) {
+      gAlert.style.display = "flex";
+      document.getElementById("guardrailAlertTitle").textContent = g.is_plant
+        ? "⛔ Guardrail Blocked — Non-Tomato Plant Detected"
+        : "⛔ Guardrail Blocked — Not a Plant Leaf";
+      document.getElementById("guardrailAlertDetail").textContent = g.reason || "Input rejected by tomato-leaf guardrail.";
+      document.getElementById("guardrailBadges").innerHTML = `<span class="badge badge-danger">REJECTED</span>`;
+    } else {
+      gAlert.style.display = "none";
+    }
+  }
+
   // 1. Image Quality Alert
   const q = rep.image_quality;
   const qAlert = document.getElementById("qualityAlert");
   const qTitle = document.getElementById("qualityAlertTitle");
   const qDetail = document.getElementById("qualityAlertDetail");
   const qBadges = document.getElementById("qualityBadges");
+  const extraWarns = (rep.limits && rep.limits.warnings) ? rep.limits.warnings : [];
 
-  if (q.passed) {
+  if (q.passed && !gRejected) {
     qAlert.className = "alert";
-    qTitle.textContent = "✓ Image Quality Gate Passed";
-    qDetail.textContent = `Laplacian Sharpness: ${q.blur_score.toFixed(1)}, Leaf Area Ratio: ${(q.leaf_present_ratio * 100).toFixed(1)}%, Luminance: ${q.brightness.toFixed(0)}.`;
+    qTitle.textContent = "✓ Image Quality & Tomato Leaf Gate Passed";
+    const tomScore = g && g.tomato_confidence ? `, Tomato Match: ${(g.tomato_confidence * 100).toFixed(0)}%` : "";
+    const warnSuffix = extraWarns.length ? ` | Note: ${extraWarns.join("; ")}` : "";
+    qDetail.textContent = `Laplacian Sharpness: ${q.blur_score.toFixed(1)}, Leaf Area: ${(q.leaf_present_ratio * 100).toFixed(1)}%${tomScore}, Luminance: ${q.brightness.toFixed(0)}${warnSuffix}`;
   } else {
     qAlert.className = "alert alert-warning";
-    qTitle.textContent = "⚠ Image Quality Warning";
-    qDetail.textContent = q.warnings && q.warnings.length ? q.warnings.join("; ") : "Suboptimal lighting or focus.";
+    qTitle.textContent = gRejected ? "⛔ Input Rejected Before Diagnosis" : "⚠ Image Quality Warning";
+    qDetail.textContent = extraWarns.length ? extraWarns.join("; ") : "Suboptimal lighting or focus.";
   }
-  qBadges.innerHTML = `<span class="badge ${q.passed ? "badge-success" : "badge-warning"}">${q.passed ? "GATE PASSED" : "REVIEW ADVISED"}</span>`;
+  qBadges.innerHTML = `<span class="badge ${q.passed && !gRejected ? "badge-success" : "badge-warning"}">${gRejected ? "BLOCKED" : (q.passed ? "GATE PASSED" : "REVIEW ADVISED")}</span>`;
 
   // 2. Primary Disease Card
   const d = rep.disease;
@@ -407,7 +450,14 @@ function renderResults(rep) {
   const disBadge = document.getElementById("diseaseBadge");
   const careBox = document.getElementById("careProtocolBox");
 
-  if (d.is_disease && d.name) {
+  if (gRejected) {
+    disTitle.textContent = "Blocked — Not a Tomato Leaf";
+    disTitle.style.color = "var(--color-danger)";
+    disPill.textContent = g.reason || "Provide a clear photo of a tomato leaf.";
+    disBadge.textContent = "GUARDRAIL BLOCKED";
+    disBadge.className = "badge badge-danger";
+    careBox.style.display = "none";
+  } else if (d.is_disease && d.name) {
     disTitle.textContent = d.name.replace(/_/g, " ");
     disTitle.style.color = "var(--color-danger)";
     disPill.textContent = `Pathogen Identified • Calibrated Probability: ${(d.confidence * 100).toFixed(1)}%`;
@@ -443,46 +493,58 @@ function renderResults(rep) {
   // Render Top-3 candidate bars
   const candBars = document.getElementById("candidateBars");
   candBars.innerHTML = "";
-  (d.top3 || []).forEach((c) => {
-    const pct = (c.prob * 100).toFixed(1);
-    const item = document.createElement("div");
-    item.className = "candidate-bar-item";
-    item.innerHTML = `
-      <div class="bar-meta">
-        <span>${c.class.replace(/_/g, " ")}</span>
-        <span><strong>${pct}%</strong></span>
-      </div>
-      <div class="bar-track">
-        <div class="bar-fill ${c.class.toLowerCase().includes("healthy") ? "accent" : "danger"}" style="width: ${pct}%"></div>
-      </div>
-    `;
-    candBars.appendChild(item);
-  });
+  if (gRejected) {
+    candBars.innerHTML = '<p class="hint-text">Vision percentages suppressed because input did not pass tomato-leaf verification.</p>';
+  } else {
+    (d.top3 || []).forEach((c) => {
+      const pct = (c.prob * 100).toFixed(1);
+      const item = document.createElement("div");
+      item.className = "candidate-bar-item";
+      item.innerHTML = `
+        <div class="bar-meta">
+          <span>${c.class.replace(/_/g, " ")}</span>
+          <span><strong>${pct}%</strong></span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill ${c.class.toLowerCase().includes("healthy") ? "accent" : "danger"}" style="width: ${pct}%"></div>
+        </div>
+      `;
+      candBars.appendChild(item);
+    });
+  }
 
   // 3. Nutrient Deficiency Likelihood Card
   const n = rep.nutrient;
-  document.getElementById("nutrientTopValue").textContent = n.top === "healthy" ? "Healthy (No Deficiency)" : `${n.top} Deficiency`;
+  document.getElementById("nutrientTopValue").textContent = gRejected
+    ? "Blocked — Guardrail Rejected"
+    : (n.top === "healthy" ? "Healthy (No Deficiency)" : `${n.top} Deficiency`);
   document.getElementById("nutrientConfidencePill").textContent = `Confidence: ${n.confidence.toUpperCase()}`;
-  document.getElementById("nutrientSeverityPill").textContent = `Severity: ${n.severity.tier.toUpperCase()} (Index: ${n.severity.index_0_100})`;
+  document.getElementById("nutrientSeverityPill").textContent = gRejected
+    ? "Severity: N/A"
+    : `Severity: ${n.severity.tier.toUpperCase()} (Index: ${n.severity.index_0_100})`;
 
   const hypBars = document.getElementById("hypothesisBars");
   hypBars.innerHTML = "";
-  const sortedHyp = Object.entries(n.probability_pct || {}).sort((a, b) => b[1] - a[1]);
-  sortedHyp.forEach(([hyp, prob]) => {
-    const isTop = hyp === n.top;
-    const item = document.createElement("div");
-    item.className = "hyp-bar-item";
-    item.innerHTML = `
-      <div class="bar-meta">
-        <span style="${isTop ? 'font-weight: bold; color: var(--color-accent);' : ''}">${hyp}</span>
-        <span><strong>${prob.toFixed(1)}%</strong></span>
-      </div>
-      <div class="bar-track">
-        <div class="bar-fill ${isTop ? 'accent' : 'info'}" style="width: ${Math.min(100, prob)}%"></div>
-      </div>
-    `;
-    hypBars.appendChild(item);
-  });
+  if (gRejected) {
+    hypBars.innerHTML = '<p class="hint-text">Nutrient diagnosis suppressed. Capture or upload a clear tomato leaf image.</p>';
+  } else {
+    const sortedHyp = Object.entries(n.probability_pct || {}).sort((a, b) => b[1] - a[1]);
+    sortedHyp.forEach(([hyp, prob]) => {
+      const isTop = hyp === n.top;
+      const item = document.createElement("div");
+      item.className = "hyp-bar-item";
+      item.innerHTML = `
+        <div class="bar-meta">
+          <span style="${isTop ? 'font-weight: bold; color: var(--color-accent);' : ''}">${hyp}</span>
+          <span><strong>${prob.toFixed(1)}%</strong></span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill ${isTop ? 'accent' : 'info'}" style="width: ${Math.min(100, prob)}%"></div>
+        </div>
+      `;
+      hypBars.appendChild(item);
+    });
+  }
 
   // Supporting evidence
   const evList = document.getElementById("evidenceList");
@@ -711,10 +773,102 @@ async function loadModelReport() {
 // Initialization
 // =========================================================
 
+// =========================================================
+// Live Canopy Stream Handlers
+// =========================================================
+
+function initLiveStream() {
+  const streamImg = document.getElementById("liveStreamImg");
+  const btnLiveDiagnose = document.getElementById("btnDiagnoseLive");
+  const btnRefresh = document.getElementById("btnRefreshStream");
+  const btnToggleManual = document.getElementById("btnToggleManualUpload");
+  const manualSection = document.getElementById("manualInputSection");
+  const toggleText = document.getElementById("toggleSamplesText");
+  const liveClock = document.getElementById("liveClock");
+
+  // Clock in HUD
+  setInterval(() => {
+    if (liveClock) {
+      const now = new Date();
+      liveClock.textContent = now.toLocaleTimeString();
+    }
+  }, 1000);
+
+  // Toggle manual upload / samples
+  if (btnToggleManual && manualSection) {
+    btnToggleManual.addEventListener("click", () => {
+      const isHidden = manualSection.style.display === "none";
+      manualSection.style.display = isHidden ? "block" : "none";
+      if (toggleText) {
+        toggleText.textContent = isHidden ? "Hide Samples ▴" : "Samples / Upload ▾";
+      }
+    });
+  }
+
+  // Refresh stream manually
+  if (btnRefresh && streamImg) {
+    btnRefresh.addEventListener("click", () => {
+      streamImg.src = `${API_BASE}/api/live-stream?t=${Date.now()}`;
+    });
+  }
+
+  // Stream watchdog: If MJPEG stream drops, reconnect cleanly after 1 second
+  let reconnectTimer = null;
+  if (streamImg) {
+    streamImg.onerror = () => {
+      console.warn("Live stream interrupted, auto-reconnecting in 1s...");
+      if (reconnectTimer) clearTimeout(reconnectTimer);
+      reconnectTimer = setTimeout(() => {
+        streamImg.src = `${API_BASE}/api/live-stream?t=${Date.now()}`;
+      }, 1000);
+    };
+
+    streamImg.onload = () => {
+      const fpsBadge = document.getElementById("hudStreamFps");
+      if (fpsBadge) fpsBadge.textContent = "20 FPS • Smooth Video";
+    };
+  }
+
+  // Diagnose live frame button
+  if (btnLiveDiagnose) {
+    btnLiveDiagnose.addEventListener("click", async () => {
+      const btnText = document.getElementById("btnDiagnoseLiveText");
+      const spinner = document.getElementById("analyzeSpinnerLive");
+
+      try {
+        btnLiveDiagnose.disabled = true;
+        if (btnText) btnText.textContent = "Capturing Live Frame...";
+        if (spinner) spinner.style.display = "inline-block";
+
+        const frameRes = await fetch(`${API_BASE}/api/stream?t=${Date.now()}`);
+        if (!frameRes.ok) throw new Error("Unable to capture current live frame from camera.");
+        const blob = await frameRes.blob();
+
+        currentUploadedBlob = blob;
+        currentSelectedSample = null;
+
+        if (btnText) btnText.textContent = "Running Multi-Modal AI...";
+        // Trigger the primary analysis workflow
+        const mainAnalyzeBtn = document.getElementById("btnRunAnalyze");
+        if (mainAnalyzeBtn) {
+          mainAnalyzeBtn.click();
+        }
+      } catch (err) {
+        alert("Live capture error: " + err.message);
+      } finally {
+        btnLiveDiagnose.disabled = false;
+        if (btnText) btnText.textContent = "Diagnose Live Frame Now";
+        if (spinner) spinner.style.display = "none";
+      }
+    });
+  }
+}
+
 window.addEventListener("DOMContentLoaded", () => {
   checkSystemHealth();
   fetchLatestSensors();
   loadSamplesManifest();
+  initLiveStream();
 
   // Poll sensor data and health check every 2.5 seconds
   setInterval(fetchLatestSensors, 2500);
